@@ -10,7 +10,7 @@ const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const haptic = t => { try { TG?.HapticFeedback?.impactOccurred(t || "light"); } catch {} };
 const LBL = { today: "Bugun", yesterday: "Kecha", "7d": "7 kun", "14d": "14 kun", "30d": "30 kun", month: "Shu oy" };
 const S = { view: "home", period: "7d", pid: null, me: null, demo: false, sort: "score", lvl: "ads", chat: [], ai: null, more: "imp", busy: false };
-let sample = null, DEMO = null;
+let sample = null, DEMO = null, desktop = null, canInstall = false;
 const app = $("#app");
 
 function toast(t) { $$(".toast").forEach(x => x.remove()); const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); }
@@ -92,7 +92,8 @@ const periods = () => chips(S.period, Object.entries(LBL), "per");
 const cls = (v, good, bad) => !v ? "" : v <= good ? "g" : v > bad ? "r" : "";
 const projSel = () => S.me.projects.length ? `<select class="psel" id="psel" aria-label="Loyiha">${S.me.projects.map(p => `<option value="${p.id}" ${p.id === S.pid ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select>` : "";
 const hero = (inner, n = 10) => `<header class="hero">${bubbles(n)}<div class="hrow"><span class="logo">${LOGO}Colba Target</span>${projSel()}</div>${inner}</header>`;
-const demoNote = () => S.demo ? (DEMO.imported ? `<div class="demo"><b>Sinov rejimi · sizning CSV.</b> Fayl faqat shu brauzerda saqlanadi. Sifat va sotuv uchun AmoCRM kerak — serverga o'rnatilgach ulanadi.</div>` : `<div class="demo"><b>Sinov rejimi.</b> Bu namuna ma'lumotlar. O'z reklamangizni ko'rish uchun Ko'proq → <b>Import</b> bo'limidan Ads Manager CSV faylini yuklang.</div>`) : "";
+const installNote = () => canInstall ? `<div class="demo" style="background:rgba(0,180,216,.1);color:#075985;display:flex;gap:10px;align-items:center"><span style="flex:1"><b>Kompyuterga ilova qilib o'rnating</b> — o'z oynasi va ikonkasi bilan ochiladi.</span><button class="btn p sm" data-install>💻 O'rnatish</button></div>` : "";
+const demoNote = () => installNote() + (S.demo ? (DEMO.imported ? `<div class="demo"><b>Sinov rejimi · sizning CSV.</b> Fayl faqat shu brauzerda saqlanadi. Sifat va sotuv uchun AmoCRM kerak — serverga o'rnatilgach ulanadi.</div>` : `<div class="demo"><b>Sinov rejimi.</b> Bu namuna ma'lumotlar. O'z reklamangizni ko'rish uchun Ko'proq → <b>Import</b> bo'limidan Ads Manager CSV faylini yuklang.</div>`) : "");
 const ago = ms => { if (!ms) return "hali yo'q"; const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? "hozirgina" : m < 60 ? m + " daq oldin" : Math.round(m / 60) + " soat oldin"; };
 const thumb = a => `<div class="th" style="${a.thumb && /^https:/.test(a.thumb) ? `background-image:url('${esc(a.thumb)}')` : `--g:linear-gradient(160deg,${esc(a.grad || "#1689BF,#0D3B51")})`}">${a.thumb ? "" : "▶"}${a.score != null ? `<span class="sc">${a.score}</span>` : ""}</div>`;
 const BADGE = { leads: "📈 Eng ko'p lid", quality: "💎 Eng sifatli", sales: "🏆 Eng ko'p sotuv", cheap: "💰 Eng arzon sotuv", worst: "⚠️ Eng yomoni" };
@@ -315,6 +316,7 @@ async function render(top = true) {
   const y = scrollY;
   try { app.innerHTML = await view(); bind(); } catch (err) { app.innerHTML = hero("") + `<div class="main"><section class="card"><h2>Xatolik</h2><p class="muted" style="margin-top:6px">${esc(err.message)}</p><button class="btn p" id="retry" style="margin-top:12px">Qayta urinish</button></section></div>`; $("#retry").onclick = () => render(); }
   $("#psel")?.addEventListener("change", e => { S.pid = +e.target.value; S.ai = null; S.chat = []; try { localStorage.setItem("ct-pid", S.pid); } catch {} render(); });
+  $$("[data-install]").forEach(b => b.addEventListener("click", async () => { try { await desktop.install.request(); toast("O'rnatish oynasini tasdiqlang"); } catch (err) { toast(err?.message || "O'rnatib bo'lmadi"); } }));
   $$("[data-per]").forEach(b => b.addEventListener("click", () => { S.period = b.dataset.per; render(false); }));
   $$("[data-go]").forEach(b => b.addEventListener("click", () => { S.view = b.dataset.go; render(); }));
   scrollTo(0, top ? 0 : y);
@@ -324,6 +326,8 @@ $("#nav").addEventListener("click", e => { const b = e.target.closest("button");
 async function loadMe() { S.me = await api("/api/me"); }
 async function boot() {
   try { sample = window.claude?.use ? await Promise.race([window.claude.use("sample"), new Promise(r => setTimeout(() => r(null), 4000))]) : null; } catch { sample = null; }
+  try { desktop = window.claude?.use ? await Promise.race([window.claude.use("desktop"), new Promise(r => setTimeout(() => r(null), 4000))]) : null;
+    canInstall = !desktop?.fs && (await desktop?.install?.state?.()) === "available"; } catch { canInstall = false; }
   try { await loadMe(); }
   catch (err) {
     if (initData && err.status === 401) { app.innerHTML = `<div class="main"><section class="card"><h2>Kirish rad etildi</h2><p class="muted">Botni qayta oching yoki admin bilan bog'laning.</p></section></div>`; return; }
