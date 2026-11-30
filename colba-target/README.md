@@ -29,7 +29,15 @@ npm run dev                   # http://localhost:8080
 ```
 Brauzerda `http://localhost:8080` ni oching. Ochilganda namuna ma'lumotlar ko'rinadi. `public/` papkasini istalgan statik hostingga qo'ysangiz ham demo rejimda ochiladi.
 
-## 2. Serverga o'rnatish (Docker)
+## 2. Serverga o'rnatish — bitta buyruq
+
+Ubuntu yoki Debian serverda shu buyruqni ishga tushiring:
+```bash
+curl -fsSL https://raw.githubusercontent.com/abrorabdulxamidov05-ctrl/colba/claude/target-kabinet/colba-target/install.sh -o install.sh && sudo bash install.sh
+```
+Skript Docker'ni o'rnatadi, kodni yuklaydi va bot tokeni hamda ID'ingizni so'raydi (ular faqat serverdagi `.env` faylga yoziladi). Keyin HTTPS'ni sozlaydi: domen bo'lsa Caddy orqali, bo'lmasa tekin Cloudflare tunnel orqali. Oxirida Mini App manzilini chiqaradi.
+
+## 2b. Qo'lda o'rnatish (Docker)
 
 Talablar: Linux server, Docker va HTTPS domen (masalan `target.sizningdomen.uz`). Telegram Mini App faqat HTTPS bilan ishlaydi.
 
