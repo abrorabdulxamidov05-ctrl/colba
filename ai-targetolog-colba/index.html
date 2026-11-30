@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI-targetolog — Colba uslubi</title>
+<meta name="description" content="Meta'da reklamani yuritadigan, har bir arizani CRM bilan solishtiradigan va natijani to'lovgacha hisoblaydigan AI-agent. Boshqaruv — Telegram orqali.">
+<meta name="theme-color" content="#0D3B51">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* ============ TOKENS (light theme by default) ============ */
+:root{
+  --acc:#00B4D8; --acc2:#0077B6; --acc3:#48CAE4; --acc4:#90E0EF;
+  --deep:#0D3B51; --mid:#1689BF; --sky:#1299D5; --ink:#111318;
+  --grad:linear-gradient(135deg,#00B4D8 0%,#0077B6 100%);
+  --hero:linear-gradient(135deg,#0D3B51 0%,#1689BF 50%,#1299D5 100%);
+  --bad:#EF4444; --ok:#10B981; --warn:#F59E0B; --info:#00B4D8;
+  --f-d:"Sora",system-ui,sans-serif;
+  --f-b:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --r:24px; --r-s:16px;
+  /* theme-dependent */
+  --t1:#111318; --t2:#4B5563; --t3:#94A3B8;
+  --line:#E2E8F0; --line2:#CBD5E1; --track:#E2E8F0; --soft:#F1F5F9;
+  --glass:rgba(255,255,255,.66); --gline:rgba(255,255,255,.95);
+  --gshadow:0 1px 0 #fff inset,0 18px 50px -22px rgba(13,59,81,.28);
+  --glare:rgba(0,180,216,.14); --sheen:rgba(255,255,255,.75);
+  --em:#0077B6;
+}
+.dk{--t1:#fff;--t2:#A9B4C2;--t3:#6B7684;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.16);--track:rgba(255,255,255,.12);--soft:rgba(255,255,255,.04);
+  --glass:rgba(255,255,255,.045);--gline:rgba(255,255,255,.1);--gshadow:0 1px 0 rgba(255,255,255,.06) inset,0 24px 60px -30px rgba(0,0,0,.8);
+  --glare:rgba(72,202,228,.16);--sheen:rgba(255,255,255,.09);--em:#48CAE4;
+  background:radial-gradient(700px 420px at 90% 0%,rgba(0,119,182,.28),transparent 60%),radial-gradient(600px 420px at 0% 100%,rgba(0,180,216,.16),transparent 60%),#111318;color:#fff}
+.bl{--t1:#fff;--t2:rgba(255,255,255,.8);--t3:rgba(255,255,255,.56);--line:rgba(255,255,255,.16);--line2:rgba(255,255,255,.28);--track:rgba(255,255,255,.22);--soft:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.1);--gline:rgba(255,255,255,.24);--gshadow:0 1px 0 rgba(255,255,255,.25) inset,0 26px 60px -26px rgba(4,25,38,.65);
+  --glare:rgba(255,255,255,.2);--sheen:rgba(255,255,255,.22);--em:#90E0EF;
+  background:var(--hero);color:#fff}
+.lt{background:radial-gradient(640px 420px at 88% 8%,rgba(0,180,216,.13),transparent 62%),radial-gradient(560px 420px at 4% 92%,rgba(0,119,182,.10),transparent 62%),#F8FAFC}
+.wh{background:radial-gradient(620px 420px at 10% 10%,rgba(72,202,228,.12),transparent 62%),radial-gradient(560px 380px at 95% 95%,rgba(0,119,182,.08),transparent 62%),#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F8FAFC;color:var(--t1);font:400 17px/1.6 var(--f-b);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--f-d);margin:0;text-wrap:balance;letter-spacing:-.025em;color:var(--t1)}
+h1{font-size:clamp(34px,5.4vw,64px);line-height:1.08;font-weight:800}
+h2{font-size:clamp(26px,3.6vw,44px);line-height:1.12;font-weight:800}
+h3{font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+em{font-style:normal;color:var(--em)}
+.lt h2 em,.wh h2 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hl{display:inline-block;padding:0 .22em;border-radius:12px;background:rgba(0,180,216,.15);border:2px solid rgba(72,202,228,.45);color:#90E0EF;box-shadow:0 0 30px -6px rgba(72,202,228,.55);animation:hlg 4s ease-in-out infinite}
+@keyframes hlg{50%{box-shadow:0 0 46px -4px rgba(72,202,228,.8);border-color:rgba(144,224,239,.7)}}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));position:relative;z-index:2}
+section{padding-block:clamp(72px,9vw,120px);position:relative;overflow:hidden}
+.eyebrow{font:700 12px/1 var(--f-m);letter-spacing:.14em;text-transform:uppercase;color:var(--em);display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:9px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--gline);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(0,180,216,.18)}
+.lead{color:var(--t2);font-size:clamp(17px,1.5vw,19px);max-width:64ch;margin-top:18px}
+.mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+.note{color:var(--t3);font-size:13px;line-height:1.5}
+
+/* ============ GLASS ============ */
+.gl,.leak,.three>div,.pipe-d,.play>div,.dayb,.case,.fact,.d,.ctl>div,.guard>div,.cmp,.pc,.stats,.list button,.tool,.frame,.tl-out>div:not(.steps-x){
+  position:relative;background:var(--glass);border:1px solid var(--gline);box-shadow:var(--gshadow);
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);overflow:hidden;isolation:isolate}
+/* cursor glare */
+.gl::after,.leak::after,.three>div::after,.pipe-d::after,.play>div::after,.dayb::after,.case::after,.fact::after,.d::after,.ctl>div::after,.guard>div::after,.pc::after,.tool::after,.frame::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:0;transition:opacity .35s;
+  background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),var(--glare),transparent 60%)}
+.gl:hover::after,.leak:hover::after,.three>div:hover::after,.pipe-d:hover::after,.play>div:hover::after,.dayb:hover::after,.case:hover::after,.fact:hover::after,.d:hover::after,.ctl>div:hover::after,.guard>div:hover::after,.pc:hover::after,.tool:hover::after,.frame:hover::after{opacity:1}
+/* sheen sweep */
+.shn::before{content:"";position:absolute;top:-50%;bottom:-50%;width:40%;left:0;pointer-events:none;z-index:3;
+  background:linear-gradient(100deg,transparent 0%,var(--sheen) 50%,transparent 100%);transform:translateX(-160%) skewX(-12deg);animation:sheen 7s ease-in-out infinite;animation-delay:var(--sd,0s);opacity:.9}
+@keyframes sheen{0%{transform:translateX(-160%) skewX(-12deg)}28%,100%{transform:translateX(360%) skewX(-12deg)}}
+
+/* bubbles (flask) */
+.bubbles{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.bubbles span{position:absolute;bottom:-90px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75),rgba(255,255,255,.12) 28%,rgba(144,224,239,.08) 60%,rgba(255,255,255,.18));
+  border:1px solid rgba(255,255,255,.35);box-shadow:inset -4px -6px 14px rgba(0,119,182,.25),0 0 18px rgba(144,224,239,.18);
+  backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:rise var(--t) linear infinite;animation-delay:var(--dl);opacity:.75}
+@keyframes rise{0%{transform:translate(0,0) scale(.8)}25%{transform:translate(14px,-28vh) scale(.9)}50%{transform:translate(-12px,-56vh) scale(1)}75%{transform:translate(10px,-84vh) scale(1.05)}100%{transform:translate(-6px,-118vh) scale(1.1);opacity:0}}
+.orbs{position:absolute;inset:0;pointer-events:none;z-index:0}
+.orbs i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.12)}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none;transition:none}.bubbles,.shn::before{display:none}*{animation-duration:.01s!important;scroll-behavior:auto!important}}
+
+/* ============ TOP BAR ============ */
+.bar{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(20px,env(safe-area-inset-right,0px)) 12px max(20px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(13,59,81,.08);box-shadow:0 8px 30px -18px rgba(13,59,81,.35)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:800 16px/1 var(--f-d);letter-spacing:-.02em}
+.logo svg{width:34px;height:34px;flex:none}
+.logo small{display:block;font:600 9px/1 var(--f-m);letter-spacing:.14em;color:var(--acc2);margin-top:4px}
+.nav{display:flex;gap:26px}
+.nav a{color:var(--ink);text-decoration:none;font:500 15px/1 var(--f-b);opacity:.85;transition:.2s;position:relative}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:2px;border-radius:2px;background:var(--grad);transform:scaleX(0);transition:.25s}
+.nav a:hover{opacity:1}.nav a:hover::after{transform:scaleX(1)}
+.bar a.cta{display:inline-flex;align-items:center;gap:9px;font:700 14px/1 var(--f-d);color:#fff;text-decoration:none;padding:13px 20px;border-radius:50px;background:var(--grad);box-shadow:0 10px 26px -10px rgba(0,119,182,.8);transition:.25s;position:relative;overflow:hidden}
+.bar a.cta svg{width:16px;height:16px}
+.bar a.cta:hover{transform:translateY(-2px);box-shadow:0 16px 30px -10px rgba(0,119,182,.9)}
+@media (max-width:1060px){.nav{display:none}}
+@media (max-width:460px){.bar a.cta span{display:none}.bar a.cta{padding:12px}}
+#prog{position:fixed;left:0;top:0;height:3px;background:var(--grad);z-index:60;width:0;box-shadow:0 0 12px rgba(0,180,216,.8)}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:10px;padding:10px 7px;border-radius:99px;background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.dots a{width:8px;height:8px;border-radius:50%;background:rgba(13,59,81,.3);transition:.25s;position:relative}
+.dots a.on{background:var(--acc);transform:scale(1.5);box-shadow:0 0 10px var(--acc)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font:600 11px/1 var(--f-m);color:#fff;background:var(--deep);padding:6px 9px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.dots a:hover span{opacity:1}
+@media (max-width:900px){.dots{display:none}}
+
+/* ============ HERO ============ */
+#hero{padding-top:clamp(120px,13vw,160px);padding-bottom:70px}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none;z-index:0}
+.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero-g>*{min-width:0}
+.pill{display:inline-flex;align-items:center;gap:9px;font:600 12px/1 var(--f-m);letter-spacing:.05em;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:10px 15px;margin-bottom:26px;background:rgba(255,255,255,.1);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.pill b{color:#6EE7B7;font-weight:600}
+.pill i{width:7px;height:7px;border-radius:50%;background:#34D399;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 15px/1 var(--f-d);padding:18px 28px;border-radius:50px;text-decoration:none;transition:transform .25s,box-shadow .25s,background .25s;position:relative;overflow:hidden}
+.btn.p{background:var(--grad);color:#fff;box-shadow:0 14px 34px -12px rgba(0,119,182,.85),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.p::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-150%) skewX(-15deg);animation:sheen 4.5s ease-in-out infinite}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(0,119,182,.95)}
+.btn.s{border:1px solid var(--line2);color:var(--t1);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.btn.s:hover{border-color:var(--acc)}
+.arrow{display:inline-flex;align-items:center;gap:14px;color:rgba(255,255,255,.9);font-weight:600;font-size:15px}
+.arrow svg{width:30px;height:14px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-radius:var(--r);margin-top:clamp(48px,7vw,80px)}
+.stats>div{padding:26px 24px;border-left:1px solid var(--line)}
+.stats>div:first-child{border-left:0}
+.stats b{display:block;font:800 clamp(26px,3.2vw,40px)/1 var(--f-d);letter-spacing:-.03em;color:#fff}
+.stats span{display:block;color:var(--t2);font-size:14px;margin-top:10px;line-height:1.45}
+@media (max-width:900px){.hero-g{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats>div:nth-child(3){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+/* glass frame around phone (like Colba photo frame) */
+.frame{border-radius:34px;padding:22px;max-width:420px;margin-inline:auto}
+.frame .cap{display:flex;justify-content:space-between;margin-top:16px;font-size:13px;color:var(--t3)}
+.frame .cap b{color:rgba(255,255,255,.85);font-weight:600}
+.badge{position:absolute;z-index:6;padding:11px 15px;border-radius:14px;background:rgba(13,30,45,.82);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);animation:float 6s ease-in-out infinite}
+.badge b{display:block;font:800 20px/1 var(--f-d);color:#48CAE4}
+.badge small{display:block;font-size:11px;color:rgba(255,255,255,.7);margin-top:5px}
+.badge.b1{top:34px;right:-14px}.badge.b2{bottom:70px;left:-18px;animation-delay:-3s}
+@media (max-width:520px){.badge.b1{right:4px}.badge.b2{left:4px}}
+
+/* phone */
+.phone{width:min(330px,100%);aspect-ratio:330/672;margin-inline:auto;border-radius:44px;padding:10px;background:linear-gradient(145deg,#2a3a48,#0d161e);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 40px 90px -30px rgba(0,30,50,.7),0 30px 60px -20px rgba(0,0,0,.5);position:relative}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:14px;background:#000;z-index:5}
+.phone::after{content:"";position:absolute;inset:10px;border-radius:35px;pointer-events:none;z-index:6;background:linear-gradient(125deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(255,255,255,.06) 100%)}
+.scr{width:100%;height:100%;border-radius:35px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.float{animation:float 7s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+/* telegram */
+.tg{background:#0E1621;font:400 13.5px/1.42 var(--f-b);color:#fff}
+.tg-h{padding:46px 14px 10px;background:#17212B;display:flex;align-items:center;gap:10px;border-bottom:1px solid #0b121b;flex:none}
+.tg-av{width:36px;height:36px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font:800 12px/1 var(--f-d);flex:none}
+.tg-h b{display:block;font-size:14.5px;font-weight:600}
+.tg-h small{color:#6AB3F3;font-size:12px}
+.tg-b{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:7px;scrollbar-width:none;background:radial-gradient(circle at 20% 10%,#14202e,#0E1621 60%)}
+.tg-b::-webkit-scrollbar{display:none}
+.msg{max-width:90%;padding:8px 11px 9px;border-radius:14px;white-space:pre-wrap;word-break:break-word;animation:pop .35s cubic-bezier(.2,.9,.3,1.2) both;transform-origin:left bottom}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(8px)}}
+.msg.bot{background:#182533;align-self:flex-start;border-bottom-left-radius:5px}
+.msg.me{background:#2B5278;align-self:flex-end;border-bottom-right-radius:5px;transform-origin:right bottom}
+.msg i{font-style:italic;color:#c9d6e2}
+.msg code{font:400 12.5px var(--f-m);color:#8fd0ff}
+.msg .done{display:block;margin-top:6px;color:#8fe3b0;font-style:italic}
+.day{align-self:center;font-size:11.5px;color:#9db0c2;background:#1e2c3a;padding:3px 10px;border-radius:99px}
+.kb{align-self:flex-start;width:90%;display:flex;flex-direction:column;gap:4px;margin-top:-3px;animation:pop .35s both}
+.kb div{display:flex;gap:4px}
+.kb button{flex:1;background:#243447;border-radius:8px;padding:9px 6px;font-size:12.5px;color:#fff;transition:.15s}
+.kb button:hover{background:#2f455e}
+.kb button.hot{box-shadow:0 0 0 2px var(--acc);animation:hot 1.4s infinite}
+@keyframes hot{50%{box-shadow:0 0 0 2px rgba(0,180,216,.25)}}
+.typing{align-self:flex-start;background:#182533;border-radius:14px;padding:11px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#6f8499;animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{30%{transform:translateY(-4px);background:#fff}}
+.tg-f{flex:none;background:#17212B;padding:9px 10px 14px;display:flex;align-items:center;gap:8px}
+.tg-f span{background:#2B5278;border-radius:99px;padding:7px 11px;font-size:12px;font-weight:600;white-space:nowrap}
+.tg-f em{flex:1;background:#0E1621;border-radius:99px;padding:8px 12px;color:#6f8499;font-size:13px}
+
+/* ============ PROBLEM ============ */
+.leaks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+.leak{border-radius:var(--r);padding:28px 24px;display:flex;flex-direction:column;gap:14px;min-width:0;transition:transform .35s,box-shadow .35s}
+.leak:hover{transform:translateY(-6px);box-shadow:0 1px 0 #fff inset,0 30px 60px -24px rgba(0,119,182,.4)}
+.leak b{font:800 clamp(34px,3.8vw,50px)/1 var(--f-d);letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.leak p{color:var(--t2);font-size:15px}
+.leak small{margin-top:auto;font:400 11px/1.4 var(--f-m);color:var(--t3)}
+.ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);box-shadow:0 10px 22px -10px rgba(0,119,182,.9);color:#fff}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:980px){.leaks{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.leaks{grid-template-columns:1fr}}
+
+/* ============ WHAT ============ */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.three>div{padding:32px 28px;min-width:0;border-radius:var(--r);transition:transform .35s}
+.three>div:hover{transform:translateY(-5px)}
+.three .k{font:600 12px/1 var(--f-m);color:var(--acc3);letter-spacing:.12em;text-transform:uppercase;margin:18px 0 14px}
+.three h3{font-size:21px;margin-bottom:12px}
+.three p{color:var(--t2);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.chips span{font:400 12px/1 var(--f-m);padding:8px 11px;border:1px solid var(--line2);border-radius:99px;color:var(--t2);background:var(--soft)}
+@media (max-width:860px){.three{grid-template-columns:1fr}}
+
+/* ============ BRAIN ============ */
+.pipe{margin-top:54px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+.pipe::before{content:"";position:absolute;left:6%;right:6%;top:34px;height:2px;background:repeating-linear-gradient(90deg,var(--acc) 0 10px,transparent 10px 20px);background-size:20px 2px;animation:flow 1s linear infinite;opacity:.7}
+@keyframes flow{to{background-position:20px 0}}
+.node{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:0 4px;min-width:0}
+.node u{width:68px;height:68px;border-radius:22px;background:rgba(255,255,255,.75);border:1px solid #fff;box-shadow:0 12px 28px -14px rgba(13,59,81,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;place-items:center;font:800 18px/1 var(--f-d);text-decoration:none;color:var(--t3);transition:.35s;position:relative;z-index:1}
+.node b{font:600 13.5px/1.25 var(--f-b);color:var(--t2);transition:.3s}
+.node.on u{background:var(--grad);border-color:transparent;color:#fff;transform:scale(1.12);box-shadow:0 0 0 8px rgba(0,180,216,.14),0 18px 40px -10px rgba(0,119,182,.8)}
+.node.on b{color:var(--t1)}
+.pipe-d{margin-top:34px;border-radius:var(--r);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:30px;min-height:240px}
+.pipe-d>*{min-width:0}
+.pipe-d .eyebrow{margin-bottom:14px}
+.pipe-d h3{font-size:22px;margin-bottom:12px}
+.pipe-d p{color:var(--t2)}
+.pipe-d ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.pipe-d li{display:flex;gap:10px;color:var(--t2);animation:pop .4s both}
+.pipe-d li::before{content:"";width:18px;height:18px;border-radius:6px;flex:none;margin-top:2px;background:var(--grad) center/100%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5L20 7' stroke='black' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/14px no-repeat,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (max-width:860px){.pipe{grid-template-columns:repeat(3,1fr);row-gap:24px}.pipe::before{display:none}.pipe-d{grid-template-columns:1fr}}
+
+/* playground */
+.play{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.play>div{padding:30px;min-width:0;border-radius:var(--r)}
+.sl{display:grid;gap:22px;align-content:start}
+.sl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14.5px;color:var(--t2);margin-bottom:10px}
+.sl output{font:600 17px/1 var(--f-m);color:var(--t1);white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--acc) var(--p,50%),var(--track) var(--p,50%));cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid var(--acc);box-shadow:0 4px 14px rgba(0,119,182,.45)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:5px solid var(--acc)}
+.verdict{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.verdict .tag{align-self:flex-start;font:700 12px/1 var(--f-m);letter-spacing:.1em;padding:9px 13px;border-radius:99px;background:var(--c);color:#fff;box-shadow:0 8px 20px -8px var(--c)}
+.verdict h3{font-size:clamp(20px,2.4vw,28px)}
+.verdict p{color:var(--t2);font-size:15.5px}
+.verdict .rule{font:400 12.5px/1.5 var(--f-m);color:var(--t3);border-top:1px dashed var(--line2);padding-top:14px}
+@media (max-width:860px){.play{grid-template-columns:1fr}}
+
+/* demo layout */
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,330px);gap:clamp(28px,5vw,70px);align-items:center;margin-top:50px}
+.demo>*{min-width:0}
+.demo.flip{grid-template-columns:minmax(0,330px) minmax(0,1fr)}
+.list{display:flex;flex-direction:column;gap:9px}
+.list button{text-align:left;padding:18px 20px;border-radius:var(--r-s);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;transition:.3s}
+.list button:hover{transform:translateX(4px)}
+.list button span{grid-row:span 2;font:700 12px/1 var(--f-m);color:var(--t3);padding-top:5px;transition:.25s}
+.list button b{font-weight:700;font-size:16px;color:var(--t1)}
+.list button small{color:var(--t3);font-size:13.5px;line-height:1.45;max-height:0;overflow:hidden;transition:max-height .4s,margin .4s}
+.list button.on{border-color:var(--acc3);box-shadow:var(--gshadow),0 0 0 1px var(--acc3),0 16px 40px -18px rgba(0,180,216,.7)}
+.bl .list button.on{background:rgba(255,255,255,.2)}
+.lt .list button.on,.wh .list button.on{background:linear-gradient(90deg,rgba(0,180,216,.14),rgba(255,255,255,.75) 70%)}
+.list button.on span{color:var(--em)}
+.list button.on small{max-height:90px;color:var(--t2);margin-top:4px}
+.hint{display:flex;align-items:center;gap:8px;font:400 12px/1.4 var(--f-m);color:var(--t3);margin-top:16px}
+.hint i{width:14px;height:14px;border-radius:4px;box-shadow:0 0 0 2px var(--acc);flex:none}
+@media (max-width:860px){.demo,.demo.flip{grid-template-columns:1fr}.demo.flip .phone{order:2}}
+
+/* mini app (Colba palette) */
+.ma{--mb:#0B1E2A;--ms:rgba(255,255,255,.06);--ms2:rgba(255,255,255,.09);--mbd:rgba(255,255,255,.1);--m1:#F1F7FA;--m2:#A8BFCC;--m3:#6F8A99;--ma:#00B4D8;background:linear-gradient(150deg,#0D3B51,#0B2A3B 45%,#0A1E2B 75%,#0D3346);color:var(--m1);font:500 13px/1.4 "DM Sans",sans-serif}
+.ma-top{flex:none;padding:46px 14px 8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--m2)}
+.ma-top b{font:800 14px/1 var(--f-d);color:var(--m1)}
+.ma-top span{border:1px solid var(--mbd);border-radius:99px;padding:4px 9px;font-size:11px}
+.ma-b{flex:1;overflow-y:auto;padding:6px 12px 14px;scrollbar-width:none;display:none;flex-direction:column;gap:10px}
+.ma-b::-webkit-scrollbar{display:none}
+.ma-b>*{flex:none}
+.ma-b.on{display:flex;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.tile{background:var(--ms);border:1px solid var(--mbd);border-radius:18px;padding:14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.tile h4{margin:0 0 3px;font:700 13.5px/1.2 "DM Sans",sans-serif}
+.tile small{color:var(--m3);font-size:11.5px}
+.st{display:flex;align-items:center;gap:7px;color:var(--m2);font-size:12px}
+.st i{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.hello{font:700 21px/1.15 var(--f-d);margin:6px 0 2px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.kpi div{background:var(--ms);border:1px solid var(--mbd);border-radius:14px;padding:10px}
+.kpi b{display:block;font:700 19px/1 var(--f-m)}
+.kpi small{color:var(--m3);font-size:10.5px}
+.kpi em{font:600 10.5px var(--f-m);color:#22C55E}
+.ember{background:linear-gradient(135deg,#00B4D8,#0077B6);border:0;color:#fff;position:relative;overflow:hidden}
+.ember small{color:#d6f5fc}
+.ember .big{font:700 34px/1 var(--f-m);margin:8px 0 4px}
+.ember button{margin-top:10px;background:rgba(255,255,255,.2);border-radius:10px;padding:8px 12px;font-size:12px;font-weight:600;color:#fff}
+.sim output{font:700 15px var(--f-m);color:var(--ma)}
+.sim input{margin:12px 0 4px;--track:rgba(255,255,255,.12)}
+.sim input::-webkit-slider-thumb{box-shadow:none;width:20px;height:20px}
+.sim .o{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.sim .o div{background:var(--ms2);border-radius:11px;padding:8px 10px}
+.sim .o b{display:block;font:700 16px var(--f-m)}
+.fn{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.fn div{display:grid;grid-template-columns:62px 1fr 34px;gap:8px;align-items:center;font-size:11.5px;color:var(--m2)}
+.fn i{height:8px;border-radius:9px;background:linear-gradient(90deg,#00B4D8,#48CAE4);width:var(--w);transition:width 1s}
+.fn .bad i{background:#EF4444}
+.leakbox{margin-top:10px;background:rgba(239,68,68,.14);border-radius:11px;padding:9px 11px;font-size:11.5px;color:#FCA5A5}
+.notes{display:flex;flex-direction:column;gap:7px;margin-top:9px}
+.notes div{font-size:12px;color:var(--m2)}
+.notes b{font:600 10px/1 var(--f-m);padding:3px 6px;border-radius:5px;margin-right:6px;background:rgba(0,180,216,.18);color:#7DD9EC}
+.notes b.s{background:rgba(239,68,68,.18);color:#FCA5A5}.notes b.n{background:rgba(16,185,129,.18);color:#6EE7B7}
+.crs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cr{background:var(--ms);border:1px solid var(--mbd);border-radius:16px;overflow:hidden}
+.cr .th{aspect-ratio:4/5;position:relative;display:grid;place-items:center;background:var(--g)}
+.cr .th::after{content:"▶";width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:11px;padding-left:2px}
+.cr .th span{position:absolute;left:6px;top:6px;font-size:10px;background:rgba(0,0,0,.45);padding:3px 7px;border-radius:99px}
+.cr .th em{position:absolute;left:6px;bottom:6px;font-size:10px;background:#fff;color:#111;padding:3px 7px;border-radius:99px;font-weight:700}
+.cr .in{padding:8px 9px;font-size:11px;color:var(--m2)}
+.cr .in b{display:block;color:var(--m1);font-size:12px;margin-bottom:3px}
+.adv{display:grid;gap:7px}
+.adv div{border-radius:14px;padding:11px 12px;font-size:12px}
+.adv b{display:block;font-size:12.5px;margin-bottom:2px}
+.adv .a1{background:rgba(16,185,129,.16);color:#A7F3D0}.adv .a2{background:rgba(239,68,68,.16);color:#FECACA}.adv .a3{background:rgba(0,180,216,.16);color:#A5E9F6}
+.orb{width:74px;height:74px;border-radius:50%;margin:10px auto 8px;background:conic-gradient(from 0deg,#00B4D8,#0077B6,#90E0EF,#00B4D8);animation:spin 6s linear infinite;box-shadow:0 0 40px -6px #00B4D8;position:relative;flex:none}
+.orb::after{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4,transparent 55%),#0B2A3B}
+@keyframes spin{to{transform:rotate(360deg)}}
+.c-intro{text-align:center;font-size:12.5px;color:var(--m2)}
+.c-intro b{display:block;color:var(--m1);font-size:14.5px;margin-bottom:5px}
+.c-chips{display:flex;flex-direction:column;gap:6px}
+.c-chips button{background:var(--ms);border:1px solid var(--mbd);border-radius:12px;padding:10px 12px;text-align:left;font-size:12.5px;color:var(--m1);transition:.2s}
+.c-chips button:hover{border-color:var(--ma)}
+.cm{max-width:92%;border-radius:18px;padding:9px 12px;font-size:12.5px;animation:pop .3s both;white-space:pre-wrap}
+.cm.u{align-self:flex-end;background:#145A7A;border-bottom-right-radius:6px}
+.cm.a{align-self:flex-start;background:var(--ms);border:1px solid var(--mbd);border-bottom-left-radius:6px}
+.act{align-self:flex-start;background:linear-gradient(135deg,#00B4D8,#0077B6);color:#fff;border-radius:12px;padding:10px 13px;font-size:12.5px;font-weight:700;animation:pop .3s both}
+.act.ok{background:rgba(16,185,129,.18);color:#6EE7B7}
+.ma-tabs{flex:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:8px 10px 14px;background:rgba(5,20,30,.7);backdrop-filter:blur(10px);border-top:1px solid var(--mbd)}
+.ma-tabs button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;font:700 10.5px/1 "DM Sans",sans-serif;color:var(--m3);transition:.25s}
+.ma-tabs svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ma-tabs button.on{background:linear-gradient(135deg,#00B4D8,#0077B6);color:#fff}
+.sheet{position:absolute;inset:0;background:rgba(0,10,20,.55);backdrop-filter:blur(4px);display:grid;place-items:center;padding:22px;z-index:9;animation:fade .2s}
+.sheet div{background:rgba(20,50,68,.95);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:18px;font-size:13px;text-align:center;color:var(--m1)}
+.sheet p{margin-bottom:14px}
+.sheet button{padding:9px 18px;border-radius:10px;font-weight:700;font-size:13px;background:rgba(255,255,255,.1);color:#fff;margin:0 3px}
+.sheet button.y{background:#00B4D8}
+
+/* ============ DAY ============ */
+.dayb{margin-top:48px;border-radius:var(--r);padding:clamp(20px,3vw,36px)}
+.clock{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.clock b{font:800 clamp(44px,7vw,84px)/1 var(--f-d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;background:linear-gradient(135deg,#fff,#90E0EF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.clock span{color:var(--t2)}
+.hours{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:22px 0 12px}
+.hours i{height:34px;border-radius:6px;background:rgba(255,255,255,.06);transition:.25s;cursor:pointer}
+.hours i.w{background:rgba(0,180,216,.22)}
+.hours i.e{background:rgba(0,119,182,.7)}
+.hours i.on{background:var(--acc);transform:scaleY(1.25);box-shadow:0 0 20px rgba(0,180,216,.85)}
+.ev{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.ev>*{min-width:0}
+.ev h3{font:600 12px/1 var(--f-m);letter-spacing:.12em;text-transform:uppercase;color:var(--t3);margin-bottom:14px}
+.ev ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.ev li{display:flex;gap:12px;font-size:15px;color:var(--t2);align-items:baseline}
+.ev li b{font:600 12px/1 var(--f-m);color:var(--acc3);flex:none;min-width:74px}
+#evNow li{color:var(--t1);animation:pop .35s both}
+@media (max-width:760px){.ev{grid-template-columns:1fr}.hours i{height:26px}}
+
+/* ============ RESULTS ============ */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.tabs button{padding:12px 20px;border-radius:99px;border:1px solid var(--line2);font-weight:600;font-size:14.5px;color:var(--t2);background:rgba(255,255,255,.6);backdrop-filter:blur(10px);transition:.25s}
+.tabs button:hover{border-color:var(--acc)}
+.tabs button.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -10px rgba(0,119,182,.8)}
+.case{margin-top:22px;border-radius:var(--r);padding:clamp(22px,3vw,38px)}
+.case-h{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end;margin-bottom:26px}
+.case-h h3{font-size:clamp(20px,2.6vw,30px);max-width:22ch}
+.case-h p{color:var(--t3);font:400 13px/1.4 var(--f-m)}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px;gap:2px;flex-wrap:wrap}
+.seg button{padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:600;color:var(--t2)}
+.seg button.on{background:var(--grad);color:#fff}
+.chart{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.6vw,18px);height:290px;align-items:end;margin-top:26px;border-bottom:1px solid var(--line2)}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:8px;min-width:0}
+.col b{font:600 clamp(11px,1.3vw,15px)/1 var(--f-m);white-space:nowrap;color:var(--t1)}
+.col i{width:100%;max-width:92px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,#48CAE4,#0077B6);height:0;transition:height 1s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d);position:relative;overflow:hidden;box-shadow:0 -6px 24px -10px rgba(0,180,216,.8)}
+.col i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent 45%)}
+.xl{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.6vw,18px);margin-top:10px;text-align:center;font-size:13px;color:var(--t2)}
+.xl small{display:block;font:400 11px var(--f-m);color:var(--t3);margin-top:3px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.fact{border-radius:var(--r-s);padding:20px;min-width:0}
+.fact b{display:block;font:800 clamp(22px,2.6vw,32px)/1.05 var(--f-d);letter-spacing:-.03em;margin-bottom:10px;color:var(--acc2)}
+.fact b small{font:600 14px var(--f-m);color:var(--t3);letter-spacing:0}
+.fact p{color:var(--t2);font-size:14.5px}
+@media (max-width:760px){.facts{grid-template-columns:1fr}.chart{height:220px}}
+
+/* ============ DECISIONS ============ */
+.dec{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.d{border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:transform .35s}
+.d:hover{transform:translateY(-5px)}
+.d .top{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--f-m);color:var(--t3)}
+.d .k{padding:7px 10px;border-radius:99px;background:rgba(239,68,68,.1);color:#DC2626}
+.d .k.g{background:rgba(16,185,129,.12);color:#059669}.d .k.y{background:rgba(245,158,11,.14);color:#B45309}
+.d p{color:var(--t2);font-size:14.5px}
+.d p b{color:var(--t1);font-weight:600}
+@media (max-width:980px){.dec{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.dec{grid-template-columns:1fr}}
+
+/* ============ CONTROL ============ */
+.ctl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+.ctl>div{padding:32px;min-width:0;border-radius:var(--r);border-top:3px solid var(--c)}
+.ctl h3{font-size:20px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.ctl h3 i{width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c)}
+.ctl ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:13px}
+.ctl li{color:var(--t2);padding-left:22px;position:relative;font-size:15.5px}
+.ctl li::before{content:"";position:absolute;left:0;top:11px;width:9px;height:2px;background:var(--c)}
+.guard{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.guard>div{border-radius:var(--r-s);padding:22px;min-width:0}
+.guard b{display:block;font:800 26px/1 var(--f-d);margin-bottom:10px;background:linear-gradient(135deg,#90E0EF,#00B4D8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guard span{color:var(--t2);font-size:14px;line-height:1.45;display:block}
+.ctl .sub{color:var(--t3);font-size:14px;margin:-8px 0 18px}
+@media (max-width:980px){.ctl{grid-template-columns:1fr}.guard{grid-template-columns:1fr 1fr}}
+
+/* ============ COMPARE ============ */
+.cmp{margin-top:44px;border-radius:var(--r)}
+.cmp>div{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line)}
+.cmp>div:first-child{border-top:0}
+.cmp>div>*{padding:18px 22px;min-width:0;font-size:15px}
+.cmp>div>:first-child{color:var(--t1);font-weight:600}
+.cmp>div>:nth-child(2){color:var(--t3)}
+.cmp>div>:last-child{background:linear-gradient(90deg,rgba(0,180,216,.1),rgba(0,180,216,.02));color:var(--t1);font-weight:500;border-left:2px solid rgba(0,180,216,.35)}
+.cmp .hd>*{font:700 12px/1.3 var(--f-m);letter-spacing:.1em;text-transform:uppercase;color:var(--t3)!important}
+.cmp .hd>:last-child{color:var(--acc2)!important}
+@media (max-width:720px){.cmp>div{grid-template-columns:1fr 1fr}.cmp>div>:first-child{grid-column:1/-1;padding-bottom:6px}.cmp .hd>:first-child{display:none}}
+
+/* ============ TOOLS (new) ============ */
+.ttabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
+.ttabs button{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:99px;border:1px solid var(--gline);font-weight:600;font-size:14.5px;color:var(--t2);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.25s}
+.ttabs button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ttabs button:hover{color:#fff}
+.ttabs button.on{background:#fff;color:var(--acc2);border-color:#fff;box-shadow:0 12px 30px -12px rgba(0,0,0,.4)}
+.tool{margin-top:18px;border-radius:28px;padding:clamp(22px,3vw,36px)}
+.tp{display:none;grid-template-columns:1fr 1.05fr;gap:clamp(22px,3vw,40px)}
+.tp.on{display:grid;animation:fade .4s}
+.tp>*{min-width:0}
+.tp h3{font-size:22px;margin-bottom:6px}
+.tp .sub{color:var(--t2);font-size:14.5px;margin-bottom:24px}
+.tl-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.tl-out>div{border-radius:18px;padding:18px}
+.tl-out small{display:block;color:var(--t3);font-size:12.5px;line-height:1.35}
+.tl-out b{display:block;font:800 clamp(22px,2.4vw,30px)/1.05 var(--f-d);letter-spacing:-.02em;margin-top:8px;color:#fff}
+.tl-out .big{grid-column:1/-1;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.08))}
+.tl-out .big b{font-size:clamp(30px,4vw,46px)}
+.tl-out .red b{color:#FCA5A5}.tl-out .grn b{color:#6EE7B7}
+.tl-f{grid-column:1/-1;font:400 12.5px/1.6 var(--f-m);color:var(--t3);border-top:1px dashed var(--line2);padding-top:14px}
+.steps-x{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.steps-x span{font:600 12px/1 var(--f-m);padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff}
+.steps-x span.last{background:#fff;color:var(--acc2)}
+.fld{display:grid;gap:7px}
+.fld label{font-size:13.5px;color:var(--t2)}
+.fld input[type=text],.fld select{width:100%;font:500 14.5px/1.2 var(--f-b);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:12px 14px;outline:none;transition:.2s}
+.fld select option{color:#111}
+.fld input[type=text]:focus,.fld select:focus{border-color:#90E0EF;background:rgba(255,255,255,.13)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tgl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t2);cursor:pointer}
+.tgl input{accent-color:#00B4D8;width:18px;height:18px}
+.code{font:400 13px/1.6 var(--f-m);color:#E0F7FC;background:rgba(5,25,38,.45);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;word-break:break-all;min-height:110px}
+.code u{text-decoration:none;color:#90E0EF}
+.copy{margin-top:12px;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:99px;background:#fff;color:var(--acc2);font-weight:700;font-size:14px;transition:.2s}
+.copy:hover{transform:translateY(-2px)}
+.copy.ok{background:#10B981;color:#fff}
+@media (max-width:900px){.tp{grid-template-columns:1fr}}
+@media (max-width:520px){.tl-out,.fgrid{grid-template-columns:1fr}}
+
+/* ============ PRICE ============ */
+.price{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-top:48px}
+.price>*{min-width:0}
+.pc{border-radius:28px;padding:clamp(26px,3.4vw,44px)}
+.pc.main{background:var(--hero);border-color:rgba(255,255,255,.2);color:#fff;--t1:#fff;--t2:rgba(255,255,255,.82);--t3:rgba(255,255,255,.6);--glass:rgba(255,255,255,.12);--gline:rgba(255,255,255,.25);--em:#90E0EF;--glare:rgba(255,255,255,.18);--line2:rgba(255,255,255,.3)}
+.pc .big{font:800 clamp(24px,3.2vw,38px)/1.12 var(--f-d);letter-spacing:-.03em;margin:16px 0 16px;color:var(--t1)}
+.pc p{color:var(--t2)}
+.pc ul{margin:24px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.pc li{display:flex;gap:12px;font-size:15.5px}
+.pc li::before{content:"✓";width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:800;background:rgba(255,255,255,.18);color:#90E0EF}
+.steps{counter-reset:s;display:grid;margin-top:20px}
+.steps div{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:18px 0;border-top:1px solid var(--line)}
+.steps div::before{content:counter(s,decimal-leading-zero);grid-row:span 2;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 13px/1 var(--f-m);color:#fff;background:var(--grad)}
+.steps b{font-weight:700}
+.steps span{color:var(--t2);font-size:14.5px}
+@media (max-width:860px){.price{grid-template-columns:1fr}}
+
+#end{text-align:center;padding-bottom:100px}
+#end h2{font-size:clamp(30px,5.2vw,62px);font-weight:800;max-width:17ch;margin-inline:auto}
+#end .lead{margin-inline:auto}
+#end .btns{justify-content:center}
+footer{background:#111318;color:#7C8796;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0px));font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#A9B4C2;text-decoration:none;white-space:nowrap}footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header class="bar">
+  <a class="logo" href="#hero" aria-label="AI-targetolog">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B4D8"/><stop offset="1" stop-color="#0077B6"/></linearGradient></defs><path d="M15 5h10M17 5v10L8 31a4 4 0 0 0 3.5 6h17a4 4 0 0 0 3.5-6L23 15V5" fill="none" stroke="url(#lg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.5 27h17l2.4 4.4a2 2 0 0 1-1.8 2.9H10.9a2 2 0 0 1-1.8-2.9z" fill="url(#lg)"/><circle cx="18" cy="22" r="1.6" fill="#48CAE4"/><circle cx="22.5" cy="19" r="1.1" fill="#48CAE4"/></svg>
+    <span>AI-TARGETOLOG<small>META · CRM · TELEGRAM</small></span>
+  </a>
+  <nav class="nav" aria-label="Asosiy"><a href="#brain">Miya</a><a href="#bot">Telegram-bot</a><a href="#app">Mini App</a><a href="#results">Natijalar</a><a href="#tools">Asboblar</a><a href="#price">Ulanish</a></nav>
+  <a class="cta" href="tel:+998977429909"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>+998 97 742 99 09</span></a>
+</header>
+<nav class="dots" id="dots" aria-label="Bo'limlar"></nav>
+
+<!-- 1 HERO -->
+<section id="hero" class="bl" data-n="Boshlanish">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="orbs"><i style="width:420px;height:420px;left:-120px;top:10%;background:#00B4D8"></i><i style="width:360px;height:360px;right:-80px;bottom:-60px;background:#48CAE4;animation-delay:-6s"></i></div>
+  <div class="bubbles" data-n="22"></div>
+  <div class="wrap">
+    <div class="hero-g">
+      <div>
+        <div class="pill rv"><i></i><b>ishlamoqda</b> · Meta Ads + CRM + Telegram</div>
+        <h1 class="rv" style="--d:.08s"><span class="hl">Uxlamaydigan</span> va har bir to'lovni hisoblaydigan targetolog</h1>
+        <p class="lead rv" style="--d:.16s">AI-agent Facebook va Instagram'da reklamani yuritadi, har bir arizani CRM bilan solishtiradi va har tong reja olib keladi: nimani o'chirish, nimani masshtablash kerak va pul qayerda yo'qolyapti. Uni Telegram orqali boshqarasiz.</p>
+        <div class="btns rv" style="--d:.24s">
+          <span class="arrow">Amalda ko'ring <svg viewBox="0 0 30 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 7h27M22 1l6 6-6 6"/></svg></span>
+          <a class="btn p" href="#bot">Botni sinash ↓</a>
+          <a class="btn s" href="#results">Natijalar</a>
+        </div>
+      </div>
+      <div class="rv" style="--d:.3s;position:relative">
+        <div class="frame shn" style="--sd:1s">
+          <div class="badge b1"><b>24/7</b><small>smenada</small></div>
+          <div class="badge b2"><b>7,9×</b><small>reklama qaytimi</small></div>
+          <div class="phone"><div class="scr tg">
+            <div class="tg-h"><div class="tg-av">AI</div><div><b>AI-targetolog</b><br><small>bot</small></div></div>
+            <div class="tg-b" id="heroChat"></div>
+            <div class="tg-f"><span>📊 Dashboard</span><em>Xabar</em></div>
+          </div></div>
+          <div class="cap"><b>AI-targetolog · Telegram</b><span>Toshkent, O'zbekiston</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats shn" style="--sd:2.5s">
+      <div class="rv"><b class="cnt" data-to="2160">0</b><span>sotuv — bitta loyihada 6 oy ichida: onlayn maktab, 2026-yil may–oktabr</span></div>
+      <div class="rv" style="--d:.08s"><b><span class="cnt" data-to="7.9" data-dec="1">0</span>×</b><span>shu 6 oyda reklama qaytimi: $56 ming xarajat → ≈$443 ming tushum</span></div>
+      <div class="rv" style="--d:.16s"><b class="cnt" data-to="14941">0</b><span>arizani agent Facebook'dan topib, CRM'ga qaytardi — aks holda ular sotuv bo'limiga yetib bormas edi</span></div>
+      <div class="rv" style="--d:.24s"><b>24/7</b><span>yangi arizalar har 5 daqiqada, billing har 30 daqiqada tekshiriladi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PROBLEM -->
+<section id="problem" class="lt" data-n="Muammo">
+  <div class="wrap">
+    <div class="eyebrow rv">Pul qayerda yo'qoladi</div>
+    <h2 class="rv">Reklama lid narxi bo'yicha hisobot beradi. Biznes esa to'lovlar hisobiga yashaydi. Ular orasida — <em>bo'shliq</em></h2>
+    <p class="lead rv">Bu raqamlar agent ishlayotgan haqiqiy reklama kabinetlari auditidan olingan. Agent ulanguniga qadar buni hech kim ko'rmagan — targetolog ham, sotuv bo'limi ham.</p>
+    <div class="leaks">
+      <div class="leak rv"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg></div><b>7,7×</b><p>lid narxi deyarli bir xil bo'lgan e'lon guruhlari orasida to'lov narxidagi farq: $39 va $301.</p><small>92 kunlik audit · 27 487 lid</small></div>
+      <div class="leak rv" style="--d:.08s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><b>60%</b><p>lid sotuvga yaroqsiz: noto'g'ri raqamlar, boshqa auditoriya, «ariza qoldirmaganman». Bu — chorakda $15 500.</p><small>shu audit</small></div>
+      <div class="leak rv" style="--d:.16s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h6M17 14l4 4M21 14l-4 4"/></svg></div><b>25–57%</b><p>lid-forma arizalari integratsiya «ishlab turgan» paytda ham CRM'ga yetib bormagan. Ular uchun pul to'langan, lekin hech kim qo'ng'iroq qilmagan.</p><small>FB ↔ CRM solishtiruvi, 2026-yil may</small></div>
+      <div class="leak rv" style="--d:.24s"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div><b>8×</b><p>ko'proq sotib oladi — birinchi 5 daqiqada qo'ng'iroq qilingan mijoz. Holbuki lidlarning 27 foiziga umuman bog'lanib bo'lmaydi.</p><small>CRM ma'lumotlari, shu loyiha</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 WHAT -->
+<section id="what" class="dk" data-n="Bu nima">
+  <div class="bubbles" data-n="10"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">AI-targetolog nima</div>
+    <h2 class="rv">Maslahat beradigan chat-bot emas. <em>Kabinet va CRM'ga ulangan xodim</em></h2>
+    <p class="lead rv">Agentga Meta reklama kabineti, CRM va Telegram'ga kirish huquqi beriladi. Keyin u Head of Paid kabi ishlaydi: ko'rsatuvdan to'lovgacha butun zanjirni ko'radi, tartibni o'zi nazorat qiladi va sizga tayyor qaror bilan keladi.</p>
+    <div class="three">
+      <div class="rv shn"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="k">Ko'radi</div><h3>Faqat kabinetni emas, butun voronkani</h3><p>Har bir e'lon ariza, bitim va to'lov bilan bog'langan. Agent reklamani lid narxi bo'yicha emas, to'lov narxi va sifatsiz lidlar ulushi bo'yicha baholaydi.</p><div class="chips"><span>Meta Ads API</span><span>AmoCRM</span><span>Bitrix24</span><span>Conversions API</span></div></div>
+      <div class="rv shn" style="--d:.1s;--sd:1.2s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg></div><div class="k">O'ylaydi</div><h3>Matematika + Claude</h3><p>Yettita analizator raqamlarni AI'siz hisoblaydi. So'ng Claude modeli biznesingiz iqtisodi va avvalgi qarorlar xotirasiga tayanib, ulardan reja tuzadi.</p><div class="chips"><span>7 analizator</span><span>bilimlar bazasi</span><span>qarorlar xotirasi</span></div></div>
+      <div class="rv shn" style="--d:.2s;--sd:2.4s"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><div class="k">Harakat qiladi</div><h3>Doira ichida — o'zi, yirik qarorlar — siz bilan</h3><p>Arizalar, solishtiruvlar, ogohlantirishlar va hisobotlar avtomatik ishlaydi. Pauza va byudjetlarni agent xavfsiz bo'lganda o'zi o'zgartiradi, yirik qarorlarni esa tugma bilan olib keladi — siz bir bosishda tasdiqlaysiz.</p><div class="chips"><span>Telegram-bot</span><span>Mini App</span><span>RU / UZ</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 BRAIN -->
+<section id="brain" class="wh" data-n="Miya">
+  <div class="wrap">
+    <div class="eyebrow rv">Miya qanday ishlaydi</div>
+    <h2 class="rv">Xom raqamlardan qarorgacha — <em>olti qadam</em>, har birini tekshirish mumkin</h2>
+    <p class="lead rv">Qadamni bosing. Hech bir tavsiya o'ylab topilmaydi: har birining ortida dashbordda ko'rinadigan raqam turadi.</p>
+    <div class="pipe rv" id="pipe"></div>
+    <div class="pipe-d rv shn" id="pipeD"></div>
+
+    <h3 class="rv" style="margin-top:70px;font-size:clamp(20px,2.4vw,28px)">Mantiqni o'zingiz tekshiring</h3>
+    <p class="lead rv" style="margin-top:10px">Bular agent qoidalaridagi haqiqiy chegaralar. E'lon ko'rsatkichlarini o'zgartirib ko'ring — agent nima taklif qilishini darhol ko'rasiz.</p>
+    <div class="play rv">
+      <div class="sl">
+        <div><label for="pgGoal">Maqsadli lid narxi <output id="oGoal"></output></label><input id="pgGoal" type="range" min="0.5" max="5" step="0.1" value="1"></div>
+        <div><label for="pgCpl">Haqiqiy lid narxi <output id="oCpl"></output></label><input id="pgCpl" type="range" min="0.2" max="12" step="0.1" value="2.6"></div>
+        <div><label for="pgSpend">E'longa sarflangan <output id="oSpend"></output></label><input id="pgSpend" type="range" min="0" max="200" step="1" value="46"></div>
+        <div><label for="pgFreq">Ko'rsatish chastotasi <output id="oFreq"></output></label><input id="pgFreq" type="range" min="1" max="6" step="0.1" value="1.8"></div>
+      </div>
+      <div class="verdict shn" id="verdict"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 BOT -->
+<section id="bot" class="bl" data-n="Telegram-bot">
+  <div class="bubbles" data-n="14"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Telegram-bot</div>
+    <h2 class="rv">Butun reklama — bitta chatda. <em>Tugmalarni bosing</em>, ular ishlaydi</h2>
+    <p class="lead rv">Agentning haqiqiy xabarlari shunday ko'rinadi. Ssenariyni tanlang va suhbatni o'zingiz olib boring.</p>
+    <div class="demo">
+      <div class="rv">
+        <div class="list" id="scnList"></div>
+        <div class="hint"><i></i>telefondagi ajratib ko'rsatilgan tugmalarni bosish mumkin</div>
+      </div>
+      <div class="rv" style="--d:.15s">
+        <div class="phone float"><div class="scr tg">
+          <div class="tg-h"><div class="tg-av">AI</div><div><b>AI-targetolog</b><br><small>bot</small></div></div>
+          <div class="tg-b" id="chat"></div>
+          <div class="tg-f"><span>📊 Dashboard</span><em>Xabar</em></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 MINI APP -->
+<section id="app" class="lt" data-n="Mini App">
+  <div class="wrap">
+    <div class="eyebrow rv">Telegram Mini App</div>
+    <h2 class="rv">Dashbord va agent bilan chat — <em>Telegram ichida</em>, login va parolsiz</h2>
+    <p class="lead rv">Xabar yozish maydoni yonidagi tugmadan ochiladi. Reklama, arizalar va sotuvlar bitta ekranda, raqamlar har 5 daqiqada yangilanadi. Maketda hammasi bosiladi: bo'limlarni almashtiring, byudjetni suring, agentdan so'rang.</p>
+    <div class="demo flip">
+      <div class="rv">
+        <div class="phone float"><div class="scr ma" id="ma">
+          <div class="ma-top"><b>Dashboard</b><span>Namuna · demo ma'lumotlar</span></div>
+          <div class="ma-b on" data-t="rep">
+            <div class="st"><i></i>Reklama ishlayapti · Noyabr 2026</div>
+            <div class="hello">Xayrli tong, Aziz</div>
+            <div class="kpi">
+              <div><small>Oylik arizalar</small><b>142</b><em>+18%</em></div>
+              <div><small>Uchrashuvlar</small><b>31</b><em>+9%</em></div>
+              <div><small>Shartnomalar</small><b>7</b><em>+2</em></div>
+            </div>
+            <div class="tile ember shn"><h4>Ariza narxi</h4><small>CPL · kunlik byudjet $10</small><div class="big">$1.84</div><small>maqsad ≤ $2.00</small><br><button data-go="chat">Chatda muhokama qilish</button></div>
+            <div class="tile sim"><h4>Byudjet simulyatori</h4><small>Kunlik byudjetni suring — oylik prognoz darhol qayta hisoblanadi</small>
+              <input id="simR" type="range" min="5" max="15" step="1" value="10" aria-label="Kunlik byudjet">
+              <div style="display:flex;justify-content:space-between"><output id="simO"></output><small>chegara $15</small></div>
+              <div class="o"><div><small>Ariza / oy</small><b id="s1"></b></div><div><small>Uchrashuv</small><b id="s2"></b></div><div><small>Shartnoma</small><b id="s3"></b></div><div><small>Shartnoma narxi</small><b id="s4"></b></div></div>
+            </div>
+            <div class="tile"><h4>Voronka: arizalar qayerda yo'qoladi</h4>
+              <div class="fn"><div>Ariza<i style="--w:100%"></i>142</div><div>Qo'ng'iroq<i style="--w:78%"></i>111</div><div class="bad">Uchrashuv<i style="--w:22%"></i>31</div><div>Taklif<i style="--w:13%"></i>18</div><div>Shartnoma<i style="--w:5%"></i>7</div></div>
+              <div class="leakbox"><b>Asosiy yo'qotish:</b> qo'ng'iroq → uchrashuv. Bu bosqichda oyiga ≈80 mijoz qolib ketadi.</div>
+            </div>
+            <div class="tile"><h4>Agent qaydlari</h4><div class="notes"><div><b class="s">Avtostop</b>«Kreativ 3»ni o'chirdi: $6.40, ariza yo'q</div><div><b class="n">Yangi kreativ</b>«Klinika keysi» roligi kutubxonada</div><div><b>Maslahat</b>12 ariza 15 daqiqadan ortiq qo'ng'iroq kutmoqda</div></div></div>
+          </div>
+          <div class="ma-b" data-t="cre">
+            <div class="st">Kreativlar bazasi · video ilovaning o'zida</div>
+            <div class="adv"><div class="a1"><b>🏆 Masshtablash</b>«Klinika keysi»: eng arzon shartnoma — $41</div><div class="a2"><b>⚠️ Pul yeyapti</b>«Narx» hook'i: $6.40 sarflandi, ariza 0</div><div class="a3"><b>Test kutmoqda</b>2 kreativ yuklangan, lekin reklamada emas</div></div>
+            <div class="crs">
+              <div class="cr"><div class="th" style="--g:linear-gradient(160deg,#1689BF,#0D3B51)"><span>● faol</span><em>🏆 eng arzon</em></div><div class="in"><b>Klinika keysi</b>48 ariza · CPL $1.42<br>3 shartnoma · $41</div></div>
+              <div class="cr"><div class="th" style="--g:linear-gradient(160deg,#7f2b3a,#2a1218)"><span>● pauza</span><em>⚠️ pul yeyapti</em></div><div class="in"><b>«Narx» hook'i</b>0 ariza · $6.40<br>avtostop o'chirdi</div></div>
+              <div class="cr"><div class="th" style="--g:linear-gradient(160deg,#00B4D8,#0B3A52)"><span>● faol</span></div><div class="in"><b>Sotuv bo'limi tahlili</b>37 ariza · CPL $1.96<br>2 shartnoma · $72</div></div>
+              <div class="cr"><div class="th" style="--g:linear-gradient(160deg,#48CAE4,#145A7A)"><span>● yangi</span></div><div class="in"><b>ROP bilan intervyu</b>hali reklamada emas<br><u style="color:#48CAE4;text-decoration:none">Ishga tushirishni taklif qilish →</u></div></div>
+            </div>
+          </div>
+          <div class="ma-b" data-t="chat" id="maChat"></div>
+          <div class="ma-tabs">
+            <button class="on" data-tab="rep"><svg viewBox="0 0 24 24"><path d="M3 3v18h18M8 17V9m5 8V5m5 12v-6"/></svg>Hisobot</button>
+            <button data-tab="cre"><svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM3 9l2-5 4 1-1 4m4-4 4 1-1 4"/></svg>Kreativlar</button>
+            <button data-tab="chat"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>Chat</button>
+          </div>
+        </div></div>
+      </div>
+      <div class="rv" style="--d:.15s">
+        <div class="list" id="maList">
+          <button class="on" data-tab="rep"><span>01</span><b>Hisobot: hammasi bitta ekranda</b><small>Arizalar, uchrashuvlar, shartnomalar, ariza narxi, asosiy yo'qotish ko'rsatilgan voronka va oyni darhol qayta hisoblaydigan byudjet simulyatori.</small></button>
+          <button data-tab="cre"><span>02</span><b>Kreativlar: shartnoma narxi bo'yicha</b><small>Agent roliklarni lid narxi bo'yicha emas, sotuv qanchaga tushishi bo'yicha saralaydi. Nimani masshtablash kerakligi, nima pul yeyayotgani va nima test kutayotgani ko'rinadi.</small></button>
+          <button data-tab="chat"><span>03</span><b>Chat: oddiy tilda so'rang</b><small>Agent jonli raqamlar asosida o'zbek yoki rus tilida javob beradi. Harakatni tugma bilan taklif qiladi — va xato qilishingizga yo'l qo'ymaydi.</small></button>
+        </div>
+        <p class="note" style="margin-top:18px">Maketda — demo ma'lumotlar. Ta'lim loyihalari uchun Mini App kengayadi: reja/fakt, kogortalar va qaytim, menejerlar reytingi, lidlar sifati.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 DAY -->
+<section id="day" class="dk" data-n="Agent kuni">
+  <div class="bubbles" data-n="10"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Agent hayotidan bir kun</div>
+    <h2 class="rv">Jamoa uxlayotganda, tushlikda yoki ta'tilda bo'lganda ham — u <em>smenada</em></h2>
+    <div class="dayb rv">
+      <div class="clock"><b id="clk">09:00</b><span id="clkS"></span></div>
+      <div class="hours" id="hours"></div>
+      <input id="hr" type="range" min="0" max="23" step="1" value="9" aria-label="Sutka soati">
+      <div class="ev">
+        <div><h3>Shu soatda</h3><ul id="evNow"></ul></div>
+        <div><h3>Kecha-yu kunduz, tanaffussiz</h3><ul>
+          <li><b>5 daq</b>Facebook'dagi yangi arizalar CRM'ga tushadi</li>
+          <li><b>30 daq</b>billing va kabinet holati tekshiriladi</li>
+          <li><b>1 soat</b>solishtiruv: pul to'langan barcha arizalar sotuvga yetib bordimi</li>
+          <li><b>1 soat</b>dashbord va AI-tahlil yangilanadi</li>
+          <li><b>2 daq</b>turli kanallardagi takroriy bitimlar birlashtiriladi</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 RESULTS -->
+<section id="results" class="lt" data-n="Natijalar">
+  <div class="wrap">
+    <div class="eyebrow rv">Natijalar</div>
+    <h2 class="rv">To'rt loyiha, kabinet va CRM'dan olingan <em>haqiqiy raqamlar</em></h2>
+    <div class="tabs rv" id="caseTabs"></div>
+    <div class="case rv" id="case"></div>
+    <p class="note rv" style="margin-top:14px" id="caseNote"></p>
+  </div>
+</section>
+
+<!-- 9 DECISIONS -->
+<section id="log" class="wh" data-n="Qarorlar">
+  <div class="wrap">
+    <div class="eyebrow rv">Qarorlar jurnali</div>
+    <h2 class="rv">U qanday o'ylaydi: haqiqiy jurnaldan <em>oltita yozuv</em></h2>
+    <p class="lead rv">Har bir qaror sababi va raqamlari bilan yozilgan. Agent o'zining kechagi qadamini bekor qilgan holatlar ham shu yerda.</p>
+    <div class="dec" id="dec"></div>
+  </div>
+</section>
+
+<!-- 10 CONTROL -->
+<section id="control" class="dk" data-n="Nazorat">
+  <div class="wrap">
+    <div class="eyebrow rv">Nazorat</div>
+    <h2 class="rv">O'zi — qoidalar doirasida. Undan tashqarisi — <em>faqat sizning tugmangiz bilan</em></h2>
+    <p class="lead rv">Agent «aqldan ozib» byudjetni sovura olmaydi: cheklovlar va'dada emas, kodning o'zida.</p>
+    <div class="ctl rv">
+      <div style="--c:var(--ok)"><h3><i></i>O'zi bajaradi</h3><ul>
+        <li>Arizalarni Facebook'dan CRM'ga o'tkazadi va yo'qolganlarini topadi</li>
+        <li>Billing, kabinet holati va pikselni kuzatadi</li>
+        <li>Hisobot, prognoz va anomaliyalar haqida ogohlantirish yuboradi</li>
+        <li>Bitim statuslarini Meta'ga qaytaradi — algoritm to'lovlardan o'rganadi</li>
+        <li>Lidlarni menejerlarga taqsimlaydi va ishlanmaganlarini eslatadi</li>
+        <li>Arizasiz pul sarflayotgan e'lonni to'xtatadi <span class="note">(avtostop yoqilgan bo'lsa)</span></li>
+      </ul></div>
+      <div style="--c:var(--warn)"><h3><i></i>Qisman o'zi</h3><p class="sub">Xavfsiz ekaniga ishonch hosil qilgach</p><ul>
+        <li>Byudjetni oshirish va qayta taqsimlash — kunlik qadam va siz belgilagan chegara doirasida</li>
+        <li>Ishlayotgan e'lon va guruhlarni pauza qilish — raqamlar aniq bo'lsa va guruhda ishlaydigan e'lon qolsa</li>
+        <li>Yangi kampaniyalarni ishga tushirish — sinalgan bog'lamlardan va test byudjeti bilan</li>
+        <li>Bu doiradan chiqadigan hamma narsani sizga tasdiqlash uchun olib keladi</li>
+      </ul></div>
+      <div style="--c:var(--bad)"><h3><i></i>Faqat sizning «ha»ngiz bilan</h3><ul>
+        <li>Limitdan ortiq o'zgarishlar: byudjetni keskin oshirish, yangi strategiya</li>
+        <li>CRM'ga har qanday ommaviy yozuv — avval nima o'zgarishini ko'rsatadi</li>
+        <li>Mijozlarga SMS-xabarnomalar</li>
+        <li>Raqamlar yetarli bo'lmagan bahsli qarorlar</li>
+      </ul></div>
+    </div>
+    <div class="guard">
+      <div class="rv shn"><b>±20%</b><span>byudjetning kunlik maksimal o'zgarishi</span></div>
+      <div class="rv shn" style="--d:.08s;--sd:.8s"><b>3</b><span>tadan ortiq shoshilinch harakat bir vaqtda berilmaydi — vazifalarga ko'milib qolmaslik uchun</span></div>
+      <div class="rv shn" style="--d:.16s;--sd:1.6s"><b>0</b><span>ta o'chirish: kampaniyalar faqat pauzaga qo'yiladi</span></div>
+      <div class="rv shn" style="--d:.24s;--sd:2.4s"><b>100%</b><span>qarorlar sababi va natijasi bilan xotirada saqlanadi</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 COMPARE -->
+<section id="compare" class="lt" data-n="Taqqoslash">
+  <div class="wrap">
+    <div class="eyebrow rv">Nima o'zgaradi</div>
+    <h2 class="rv">Odatiy reklama yuritish va <em>AI-targetolog</em></h2>
+    <div class="cmp rv">
+      <div class="hd"><div></div><div>Odatda</div><div>AI-targetolog bilan</div></div>
+      <div><div>Reklama nimaga qarab baholanadi</div><div>Lid narxi va CTR</div><div>To'lov narxi va sifatsiz lidlar ulushi</div></div>
+      <div><div>Yo'qolgan arizalar</div><div>Tasodifan, haftalar o'tib bilishadi</div><div>Har soatda CRM bilan solishtiruv, avtomatik to'ldirish</div></div>
+      <div><div>Hisobot</div><div>Haftada bir marta, eslatilsa</div><div>Har tong 09:00 da va istalgan payt buyruq bilan</div></div>
+      <div><div>To'lov o'tmay qolishi yoki bloklanish</div><div>Reklama dushanbagacha to'xtab turadi</div><div>30 daqiqa ichida Telegram'ga ogohlantirish</div></div>
+      <div><div>Qaror nega qabul qilindi</div><div>«Ko'nglim shunday deyapti»</div><div>Sabab, raqamlar, kutilayotgan natija va «agar...» ssenariysi</div></div>
+      <div><div>Reklamami yoki sotuvmi?</div><div>Marketing va sotuv bo'limi bahsi</div><div>Yo'qotish qayerdaligi ko'rinadi: kabinetda, formada yoki qo'ng'iroqda</div></div>
+      <div><div>Ta'til, kasallik, pudratchi almashuvi</div><div>Bilim odam bilan birga ketadi</div><div>Barcha qarorlar tarixi sizda qoladi</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 TOOLS (new) -->
+<section id="tools" class="bl" data-n="Asboblar">
+  <div class="orbs"><i style="width:380px;height:380px;right:-100px;top:-60px;background:#48CAE4"></i></div>
+  <div class="bubbles" data-n="16"></div>
+  <div class="wrap">
+    <div class="eyebrow rv">Targetolog asboblari</div>
+    <h2 class="rv">Hisob-kitobni qo'lda qilmang — <em>agent formulalari</em> sizning qo'lingizda</h2>
+    <p class="lead rv">Agent ichida ishlaydigan to'rtta hisob. Raqamlaringizni kiriting: maqsadli CPL, oylik byudjet, yo'qotishlar summasi va Meta uchun tayyor UTM-havola darhol chiqadi.</p>
+    <div class="ttabs rv" id="ttabs">
+      <button class="on" data-t="unit"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h3M9.5 6.5v3M13 9h3M8 15l3 3M11 15l-3 3M13 15h3M13 18h3"/></svg>Unit-iqtisod</button>
+      <button data-t="bud"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>Byudjet va masshtab</button>
+      <button data-t="leak"><svg viewBox="0 0 24 24"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg>Yo'qotishlar</button>
+      <button data-t="utm"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>UTM generator</button>
+    </div>
+    <div class="tool rv shn" id="tool">
+      <!-- unit -->
+      <div class="tp on" data-t="unit">
+        <div>
+          <h3>Qancha CPL'gacha reklama foydali?</h3>
+          <p class="sub">Chek, marja va konversiyadan maksimal va maqsadli lid narxini chiqaramiz — agent e'lonlarni aynan shu chegaralar bilan baholaydi.</p>
+          <div class="sl">
+            <div><label for="uChk">O'rtacha chek <output id="ouChk"></output></label><input id="uChk" type="range" min="10" max="2000" step="10" value="300"></div>
+            <div><label for="uMar">Marja (foyda ulushi) <output id="ouMar"></output></label><input id="uMar" type="range" min="10" max="90" step="1" value="40"></div>
+            <div><label for="uCr">Liddan sotuvga konversiya <output id="ouCr"></output></label><input id="uCr" type="range" min="0.5" max="20" step="0.1" value="3"></div>
+            <div><label for="uRes">Xavfsizlik zaxirasi <output id="ouRes"></output></label><input id="uRes" type="range" min="0" max="70" step="5" value="40"></div>
+          </div>
+        </div>
+        <div class="tl-out">
+          <div class="big"><small>Maqsadli lid narxi (CPL) — shundan past bo'lsa masshtablaymiz</small><b id="uT1"></b></div>
+          <div class="red"><small>Maksimal CPL — bundan yuqori har bir lid zarar</small><b id="uT2"></b></div>
+          <div><small>Bitta sotuvdan foyda (maks. CPA)</small><b id="uT3"></b></div>
+          <div class="grn"><small>Maqsadli CPA</small><b id="uT4"></b></div>
+          <div><small>Zararsizlik ROAS</small><b id="uT5"></b></div>
+          <p class="tl-f" id="uF"></p>
+        </div>
+      </div>
+      <!-- budget -->
+      <div class="tp" data-t="bud">
+        <div>
+          <h3>Sotuv rejasidan byudjetgacha</h3>
+          <p class="sub">Rejani bajarish uchun nechta lid va qancha pul kerakligini hamda byudjetni algoritmni buzmasdan qanday ko'tarishni hisoblaydi (kuniga +20%).</p>
+          <div class="sl">
+            <div><label for="bPlan">Sotuv rejasi / oy <output id="obPlan"></output></label><input id="bPlan" type="range" min="5" max="1000" step="5" value="60"></div>
+            <div><label for="bCpl">Kutilayotgan CPL <output id="obCpl"></output></label><input id="bCpl" type="range" min="0.2" max="20" step="0.1" value="1.5"></div>
+            <div><label for="bCr">Liddan sotuvga konversiya <output id="obCr"></output></label><input id="bCr" type="range" min="0.5" max="20" step="0.1" value="3"></div>
+            <div><label for="bNow">Hozirgi kunlik byudjet <output id="obNow"></output></label><input id="bNow" type="range" min="5" max="1000" step="5" value="50"></div>
+          </div>
+        </div>
+        <div class="tl-out">
+          <div class="big"><small>Kerakli kunlik byudjet</small><b id="bT1"></b></div>
+          <div><small>Kerakli lidlar / oy</small><b id="bT2"></b></div>
+          <div><small>Oylik byudjet</small><b id="bT3"></b></div>
+          <div class="grn" style="grid-column:1/-1"><small id="bT4l">Masshtab rejasi (kuniga +20%, agent chegarasi)</small><b id="bT4"></b></div>
+          <div class="steps-x" id="bSteps"></div>
+          <p class="tl-f">formula: lidlar = reja ÷ konversiya · oylik byudjet = lidlar × CPL · kunlik = oylik ÷ 30 · masshtab qadami ≤ +20% sutkada</p>
+        </div>
+      </div>
+      <!-- leaks -->
+      <div class="tp" data-t="leak">
+        <div>
+          <h3>Oyiga qancha pul havoga ketyapti?</h3>
+          <p class="sub">CRM'ga yetib bormagan va sifatsiz lidlar narxi hamda shular sababli qo'ldan chiqqan tushum.</p>
+          <div class="sl">
+            <div><label for="lLeads">Oylik lidlar <output id="olLeads"></output></label><input id="lLeads" type="range" min="100" max="20000" step="100" value="3000"></div>
+            <div><label for="lCpl">CPL <output id="olCpl"></output></label><input id="lCpl" type="range" min="0.2" max="20" step="0.1" value="1"></div>
+            <div><label for="lLost">CRM'ga yetib bormagan <output id="olLost"></output></label><input id="lLost" type="range" min="0" max="60" step="1" value="12"></div>
+            <div><label for="lJunk">Sifatsiz lidlar <output id="olJunk"></output></label><input id="lJunk" type="range" min="0" max="80" step="1" value="35"></div>
+            <div><label for="lCr">Konversiya va chek <output id="olCr"></output></label><input id="lCr" type="range" min="0.5" max="20" step="0.1" value="3"><input id="lChk" type="range" min="10" max="2000" step="10" value="300" aria-label="O'rtacha chek" style="margin-top:16px"></div>
+          </div>
+        </div>
+        <div class="tl-out">
+          <div class="big red"><small>Oyiga behuda ketayotgan reklama puli</small><b id="lT1"></b></div>
+          <div><small>Yo'qolgan arizalar</small><b id="lT2"></b></div>
+          <div><small>Sifatsiz lidlarga sarf</small><b id="lT3"></b></div>
+          <div><small>Qo'ldan chiqqan sotuvlar</small><b id="lT4"></b></div>
+          <div class="red"><small>Qo'ldan chiqqan tushum / oy</small><b id="lT5"></b></div>
+          <p class="tl-f">Agent yo'qolgan arizalarni har soatda CRM'ga qaytaradi va sifatsiz lid beradigan guruhlarni to'lov narxi bo'yicha o'chiradi — shu ikki summa birinchi oyda qisqaradi.</p>
+        </div>
+      </div>
+      <!-- utm -->
+      <div class="tp" data-t="utm">
+        <div>
+          <h3>Meta uchun UTM-havola</h3>
+          <p class="sub">Dinamik parametrlar bilan: CRM'da har bir ariza qaysi kampaniya, guruh va kreativdan kelgani ko'rinadi — agent to'lov narxini aynan shu orqali hisoblaydi.</p>
+          <div style="display:grid;gap:14px">
+            <div class="fld"><label for="uUrl">Sayt yoki landing manzili</label><input id="uUrl" type="text" value="https://example.uz/kurs" spellcheck="false"></div>
+            <div class="fgrid">
+              <div class="fld"><label for="uSrc">utm_source</label><select id="uSrc"><option value="{{site_source_name}}">dinamik (fb / ig)</option><option>facebook</option><option>instagram</option><option>meta</option></select></div>
+              <div class="fld"><label for="uMed">utm_medium</label><select id="uMed"><option>paid_social</option><option>cpc</option><option>cpm</option><option>leadform</option></select></div>
+            </div>
+            <label class="tgl"><input id="uDyn" type="checkbox" checked> Meta dinamik parametrlari (kampaniya, guruh, e'lon nomi)</label>
+            <div class="fgrid">
+              <div class="fld"><label for="uCmp">utm_campaign</label><input id="uCmp" type="text" spellcheck="false"></div>
+              <div class="fld"><label for="uCnt">utm_content</label><input id="uCnt" type="text" spellcheck="false"></div>
+            </div>
+            <div class="fld"><label for="uTrm">utm_term</label><input id="uTrm" type="text" spellcheck="false"></div>
+          </div>
+        </div>
+        <div>
+          <div class="code" id="uOut"></div>
+          <button class="copy" id="uCopy" type="button">⧉ Nusxalash</button>
+          <p class="tl-f" style="margin-top:18px">Meta Ads Manager → E'lon → «URL parameters» maydoniga «?» dan keyingi qismni joylashtiring. Dinamik qiymatlar ({{…}}) ko'rsatuv paytida haqiqiy nomlar bilan almashadi.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 PRICE -->
+<section id="price" class="lt" data-n="Ulanish">
+  <div class="wrap">
+    <div class="eyebrow rv">To'lov modeli</div>
+    <h2 class="rv">Qat'iy belgilangan obuna. Byudjetdan <em>foizsiz</em></h2>
+    <div class="price">
+      <div class="pc main rv shn">
+        <div class="eyebrow" style="margin:0">Har oy</div>
+        <div class="big">Oyiga bitta summa — u reklamangiz bilan birga o'smaydi</div>
+        <p>Ko'proq sarflashingizdan agentga foyda yo'q. Uning vazifasi — har bir to'lov arzonroqqa tushishi. Narx integratsiyalar tarkibiga bog'liq va loyihangizga qarab kelishiladi.</p>
+        <ul>
+          <li>Meta reklama kabinetingizda AI-targetolog</li>
+          <li>Butun jamoa uchun Telegram-bot va Mini App</li>
+          <li>CRM'ingiz asosida to'lovgacha bo'lgan to'liq analitika</li>
+          <li>Yo'qolgan arizalarni solishtirish va qaytarish</li>
+          <li>Biznes iqtisodiga moslash: chek, maqsadlar, chegaralar</li>
+          <li>Kuzatib borish va takomillashtirish</li>
+        </ul>
+        <div class="btns"><a class="btn p" id="ctaBtn" href="https://t.me/themuhammadbobur" target="_blank" rel="noopener" style="background:#fff;color:#0077B6">Ulanishni muhokama qilish</a><a class="btn s" href="tel:+998977429909">📞 +998 97 742 99 09</a></div>
+      </div>
+      <div class="pc rv" style="--d:.12s">
+        <h3 style="font-size:20px">Ulanish qanday o'tadi</h3>
+        <div class="steps">
+          <div><b>Kirish huquqlari</b><span>Meta reklama kabineti, CRM (AmoCRM yoki Bitrix24) va jamoaning Telegram-guruhi.</span></div>
+          <div><b>Iqtisod</b><span>O'rtacha chek, maqsadli to'lov narxi va agent reklamani baholaydigan chegaralarni belgilaymiz.</span></div>
+          <div><b>Audit</b><span>Agent kabinet va CRM tarixini o'rganadi: sifatsiz lidlar qayerda, yo'qotishlar qayerda, aslida nima sotyapti.</span></div>
+          <div><b>Ish</b><span>Tonggi hisobotlar, ogohlantirishlar, solishtiruvlar va harakatlar rejasi — birinchi kundan.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 END -->
+<section id="end" class="bl" data-n="Aloqa">
+  <div class="bubbles" data-n="18"></div>
+  <div class="wrap">
+    <h2 class="rv"><span class="hl">Sizning</span> kabinetingizda ko'rsatamiz</h2>
+    <p class="lead rv">Agentni ma'lumotlaringizga ulaymiz va tahlil qilamiz: to'lov aslida qanchaga tushyapti, nechta ariza sotuvga yetib bormayapti va ertadanoq nimani o'chirish mumkin.</p>
+    <div class="btns rv" id="endBtns"></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>AI-targetolog · 2026 · <a href="https://t.me/themuhammadbobur" target="_blank" rel="noopener">@themuhammadbobur</a> · <a href="tel:+998977429909">+998 97 742 99 09</a></span><span>Raqamlar — mijozlarning reklama kabinetlari va CRM'idan. Tushum — bitim yopilgan sana bo'yicha.</span></div></footer>
+
+<script>
+const CONTACT_URL = "https://t.me/themuhammadbobur";
+const CONTACT_PHONE = "+998977429909", CONTACT_PHONE_LABEL = "+998 97 742 99 09";
+const CONTACT_LABEL = "Telegram: @themuhammadbobur";
+
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+const usd = (n,d=0) => "$"+(d ? n.toFixed(d) : fmt(n));
+const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fill(inp){ inp.style.setProperty("--p", ((inp.value-inp.min)/(inp.max-inp.min)*100)+"%"); }
+function seen(el, fn, th=.3){ const o = new IntersectionObserver(e => { if(e[0].isIntersecting){ o.disconnect(); fn(); } }, {threshold:th}); o.observe(el); }
+
+/* ---- glass: bubbles + cursor glare ---- */
+$$(".bubbles").forEach(b => { if(RM) return; const n = +b.dataset.n || 12; let h = "";
+  for(let i=0;i<n;i++){ const s = 8 + Math.random()*Math.random()*58, t = 14 + Math.random()*16;
+    h += `<span style="--x:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(0)}px;--t:${t.toFixed(1)}s;--dl:${(-Math.random()*t).toFixed(1)}s"></span>`; }
+  b.innerHTML = h; });
+const GL = ".gl,.leak,.three>div,.pipe-d,.play>div,.dayb,.case,.fact,.d,.ctl>div,.guard>div,.pc,.tool,.frame";
+addEventListener("pointermove", e => { const el = e.target.closest && e.target.closest(GL); if(!el) return; const r = el.getBoundingClientRect();
+  el.style.setProperty("--mx", (e.clientX-r.left)+"px"); el.style.setProperty("--my", (e.clientY-r.top)+"px"); }, {passive:true});
+
+/* ---- contact ---- */
+(() => {
+  const box = $("#endBtns");
+  box.innerHTML = `<a class="btn p" href="${CONTACT_URL}" target="_blank" rel="noopener" style="background:#fff;color:#0077B6">${CONTACT_LABEL} →</a><a class="btn s" href="tel:${CONTACT_PHONE}">📞 ${CONTACT_PHONE_LABEL}</a>`;
+})();
+
+/* ---- reveal, progress, dots ---- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.12});
+$$(".rv").forEach(e => io.observe(e));
+const secs = $$("section[data-n]"), dots = $("#dots");
+dots.innerHTML = secs.map(s => `<a href="#${s.id}" aria-label="${s.dataset.n}"><span>${s.dataset.n}</span></a>`).join("");
+const dotEls = $$("a", dots);
+function onScroll(){
+  const h = document.documentElement;
+  $("#prog").style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let cur = 0; secs.forEach((s,i) => { if(s.getBoundingClientRect().top < innerHeight*.45) cur = i; });
+  dotEls.forEach((d,i) => d.classList.toggle("on", i===cur));
+}
+addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+/* ---- counters ---- */
+$$(".cnt").forEach(el => seen(el, () => {
+  const to = +el.dataset.to, dec = +(el.dataset.dec||0), t0 = performance.now(), dur = RM ? 1 : 1800;
+  (function tick(t){ const k = Math.min(1,(t-t0)/dur), v = to*(1-Math.pow(1-k,4));
+    el.textContent = dec ? v.toFixed(dec).replace(".",",") : fmt(v); if(k<1) requestAnimationFrame(tick); })(t0);
+}, .6));
+
+/* ---- hero network canvas ---- */
+(() => {
+  const c = $("#net"), x = c.getContext("2d"); let W,H,P=[];
+  function size(){ const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio||1,2); W=r.width; H=r.height; c.width=W*d; c.height=H*d; x.setTransform(d,0,0,d,0,0);
+    const n = Math.round(W*H/26000); P = Array.from({length:n}, () => ({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.6+.6})); }
+  function draw(){ x.clearRect(0,0,W,H);
+    for(const p of P){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
+    for(let i=0;i<P.length;i++) for(let j=i+1;j<P.length;j++){ const a=P[i],b=P[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<130){ x.strokeStyle=`rgba(144,224,239,${(1-d/130)*.28})`; x.lineWidth=1; x.beginPath(); x.moveTo(a.x,a.y); x.lineTo(b.x,b.y); x.stroke(); } }
+    for(const p of P){ x.fillStyle="rgba(200,240,250,.75)"; x.beginPath(); x.arc(p.x,p.y,p.r,0,7); x.fill(); }
+    if(!RM) requestAnimationFrame(draw); }
+  size(); draw(); addEventListener("resize", size);
+})();
+
+/* ---- telegram engine ---- */
+function md(s){ return s.replace(/\*(.+?)\*/g,"<b>$1</b>").replace(/_(.+?)_/g,"<i>$1</i>").replace(/`(.+?)`/g,"<code>$1</code>"); }
+function Chat(box){
+  let token = 0;
+  const api = {
+    box,
+    add(html, cls="bot"){ const m = document.createElement("div"); m.className = "msg "+cls; m.innerHTML = md(html); box.append(m); api.down(); return m; },
+    day(t){ const d = document.createElement("div"); d.className="day"; d.textContent=t; box.append(d); },
+    kb(rows, onClick){ const k = document.createElement("div"); k.className="kb";
+      rows.forEach(r => { const d = document.createElement("div"); r.forEach(b => { const btn = document.createElement("button"); btn.textContent = b.t; if(b.a){ btn.classList.add("hot"); btn.onclick = () => onClick(b.a, k); } d.append(btn); }); k.append(d); });
+      box.append(k); api.down(); return k; },
+    async bot(html, wait=650){ const my = token; const t = document.createElement("div"); t.className="typing"; t.innerHTML="<i></i><i></i><i></i>"; box.append(t); api.down(); await sleep(RM?0:wait); t.remove(); if(my!==token) throw 0; return api.add(html); },
+    async me(html){ const my = token; await sleep(RM?0:350); if(my!==token) throw 0; return api.add(html,"me"); },
+    down(){ box.scrollTo({top:box.scrollHeight, behavior:RM?"auto":"smooth"}); },
+    async run(fn){ token++; box.innerHTML=""; try{ await fn(api); }catch(e){ if(e!==0) throw e; } }
+  };
+  return api;
+}
+
+const REPORT = `☀️ Xayrli tong, Aziz!
+_Kechagi kun bo'yicha hisobot_
+
+📊 *Onlayn maktab | 16.07.2026*
+💰 $252.38  🎯 286 lid  🟡 CPL $0.88
+
+🟢 Target 3 [welcome] — 3 lid, CPL $0.26
+🟡 target.2 ABO — 29 lid, CPL $0.73
+🟡 creative 55 — 46 lid, CPL $0.80
+🔴 target.8 ABO — 1 lid, CPL $5.04`;
+
+const ACTION = `*P0* · Pauza target.8 [welcome] ABO
+
+_CPL $5.04, benchmark $0.88, 1 lid $5 ga — byudjetni yeyapti_
+
+*Natija:* −$5/kun, o'rtacha CPL −3%
+
+*Ssenariy:* O'chirilsa → CPL ~$0.85. O'chirilmasa → haftada −$35.
+
+📊 14 kunda shunga o'xshash 3 taklif qabul qilingan, 1 tasi o'tkazib yuborilgan.`;
+
+const SCN = [
+ {t:"Tonggi hisobot", d:"Har kuni 09:00 da jamoaning barcha a'zolariga: xarajat, lidlar, lid narxi va kampaniyalar bo'yicha svetofor.",
+  run: async c => { c.day("bugun, 09:00"); await c.bot(REPORT, 900);
+    await sleep(700); await c.me("/forecast");
+    await c.bot(`*📊 Oy oxirigacha prognoz*\n\nLidlar: *8420* (reja: 9000)\nByudjet: *$7400* (reja: $7800)\nCPL: *$0.88*\n\nTo'plangan: 4600 lid · $4050\nTrend: +2.4 lid/kun\n14 kun qoldi`); }},
+ {t:"«Hozir nima qilish kerak»", d:"Agent kabinetni tahlil qiladi va sababi, natijasi hamda «agar...» ssenariysi bilan uchtagacha harakat taklif qiladi. Qaror eslab qolinadi.",
+  run: async c => { await c.me("/actions"); const w = await c.bot("🧠 Kabinetni tahlil qilyapman (30-60 soniya)…", 400); await sleep(RM?0:1300); w.remove();
+    await c.bot("*🎯 Hozir nima qilish kerak*\n_Portfel barqaror, CPL $0.88 me'yorda; ikkita adset o'rtacha CPL'ni yuqoriga tortyapti._", 300);
+    const m = await c.bot(ACTION, 700);
+    c.kb([[{t:"✅ Qabul qilish",a:"ok"},{t:"✗ O'tkazib yuborish",a:"skip"},{t:"💤 24 soatga",a:"snz"}],[{t:"🔗 Ads Manager'da ochish"}]], async (a,k) => {
+      k.remove(); m.insertAdjacentHTML("beforeend", `<span class="done">${{ok:"✓ Qabul qilindi",skip:"✗ O'tkazib yuborildi",snz:"💤 24 soatga qoldirildi"}[a]}</span>`);
+      await c.bot("Xotiraga yozdim. Keyingi tahlilda bu qarorni hisobga olaman va u nima berganini ko'rsataman.", 600); }); }},
+ {t:"Yo'qolgan arizalar", d:"Facebook lid-formalarini CRM bilan solishtirish. Pul to'langan, lekin menejerlarga yetib bormagan hamma narsa bitta tugma bilan — yoki har soatda avtomatik qaytariladi.",
+  run: async c => { await c.me("/missing");
+    await c.bot("*🔍 FB ↔ CRM solishtiruvi (bugun)*\n\n📱 FB Instant Form: `140`\n💾 CRM'da:          `136` (97%)\n❗ Yo'qolgan:        `4`", 900);
+    c.kb([[{t:"🔄 4 ta yo'qolganni yuklash",a:"load"}]], async (a,k) => { k.remove();
+      await c.bot("✅ *Yuklash tugadi*\n\n📤 Yuklandi: `4` lid\n\n📊 Hozir: `140` / `140` (100%)\n✅ Barcha lidlar CRM'da", 1100); }); }},
+ {t:"Ogohlantirish: reklama to'xtadi", d:"Agent kabinetni har 30 daqiqada tekshiradi. Bloklanish, to'lanmagan hisob yoki juda past xarajat — dushanba kuni emas, darhol bilasiz.",
+  run: async c => { c.day("shanba, 14:30");
+    await c.bot("⚠️ *Byudjet sarfi past!*\n\nVaqt: 14:30\nSarflandi: *$3.10*\nKutilgan: ~$45.31 (kunning 60% o'tdi)\nKunlik byudjet: $75/kun\n\nBilling yoki e'lonlar holatini tekshiring.", 800);
+    await sleep(900);
+    await c.bot("🚨 *KRITIK — Akkauntda muammo!*\n\nHolat: *DISABLED*\nReklama ko'rsatilmayapti!\n\n👉 Billingni tekshiring:\nbusiness.facebook.com/billing", 900); }},
+ {t:"Sotuv bo'limi hisoboti", d:"CRM voronkasi, lidlar sifati, rad etish sabablari va eng muhimi — sifatli lid narxi va sotuv narxi.",
+  run: async c => { await c.me("/sales"); await c.bot("*Davrni tanlang:*", 400);
+    c.kb([[{t:"📅 Kecha",a:"y"}],[{t:"📅 7 kun",a:"y"}],[{t:"📅 Shu oy",a:"y"}]], async (a,k) => { k.remove();
+      await c.bot("📊 *Sotuv hisoboti*\n📅 Kecha (15.07.2026)\n\n*Lidlar:* `286`\n\n📞 Qo'ng'iroq qilindi — `70` · 24.5%\n💬 Suhbat bo'ldi — `41` · 14.3%\n🏆 Muvaffaqiyatli sotildi — `9` · 3.1%\n\n*Sifat:*\n✅ Sifatli: `120` · 42.0%\n❌ Sifatsiz: `61` · 21.3%\n\n*Narx:*\n💰 Xarajat: `$252.38`\n💵 CPL:  `$0.88` (lid uchun)\n💎 CPQL: `$2.10` (sifatli lid uchun)\n🏆 CPA:  `$28.04` (sotuv uchun)", 1000); }); }},
+ {t:"Avtostop", d:"E'lon maqsadli narxdan uch barobar ko'p pul sarflab, birorta ham ariza keltirmasa — agent uni o'zi o'chiradi va xabar beradi. Guruhdagi oxirgi ishlayotgan e'longa tegmaydi.",
+  run: async c => { c.day("bugun, 03:12");
+    await c.bot("⛔️ *Avtostop: e'lon o'chirildi*\n\n🎬 Kreativ 3 — «narx» hook'i\n📂 Sotuv bo'limi — 25-45\n💸 $6.40 · ariza 0\n📏 $6.40 sarflandi (≥ maqsaddan 3×, $2), ariza 0\n\nUnga endi pul sarflanmaydi. Qaytarish — Mini App chati orqali («qayta yoq …»).", 900); }},
+ {t:"Lidlarni menejerlarga taqsimlash", d:"Lid bo'sh menejerga beriladi, kuchlilariga — biroz ko'proq. 10 daqiqada olmasa — eslatma, so'ng navbatchiga o'tkaziladi. Har soatda rahbarga xulosa.",
+  run: async c => { c.day("bugun, 14:00");
+    await c.bot("🔀 *Taqsimlovchi · 13:00–14:00*\n\nBir soatda: yangi FB/IG 18, tizim 18 tasini taqsimladi\nIshlandi 15, o'rtacha vaqt 9 daq (mediana 6)\nEslatmalar 3 · navbatchiga 1\n\nKun boshidan: lid 131, ishlandi 117\nIshlangunga qadar: o'rtacha 12, mediana 7\n15 daqiqada: 78% · bir soatda: 95%", 900); }}
+];
+const chat = Chat($("#chat"));
+const scnList = $("#scnList");
+scnList.innerHTML = SCN.map((s,i) => `<button data-i="${i}"><span>${String(i+1).padStart(2,"0")}</span><b>${s.t}</b><small>${s.d}</small></button>`).join("");
+function playScn(i){ $$("button",scnList).forEach((b,j) => b.classList.toggle("on", i===j)); chat.run(SCN[i].run); }
+scnList.onclick = e => { const b = e.target.closest("button"); if(b) playScn(+b.dataset.i); };
+$$("button",scnList)[0].classList.add("on");
+seen($("#chat"), () => playScn(0));
+
+/* hero chat: loop */
+(() => { const hc = Chat($("#heroChat"));
+  const loop = async c => { c.day("bugun, 09:00"); await c.bot(REPORT, 1000); await sleep(1600);
+    const m = await c.bot("*P0* · Pauza target.8 ABO\n_CPL $5.04, benchmark $0.88 — byudjetni yeyapti_\n*Natija:* −$5/kun", 900);
+    const k = c.kb([[{t:"✅ Qabul qilish"},{t:"✗ O'tkazib yuborish"},{t:"💤 Keyinroq"}]]); await sleep(1900);
+    k.remove(); m.insertAdjacentHTML("beforeend",'<span class="done">✓ Qabul qilindi</span>'); await sleep(1500);
+    await c.bot("*🔍 FB ↔ CRM solishtiruvi*\n📱 Formalarda: `140` · 💾 CRM'da: `136`\n❗ 4 ariza yo'qolgan — CRM'ga qaytardim ✅", 900);
+    if(!RM){ await sleep(5200); hc.run(loop); } };
+  hc.run(loop);
+})();
+
+/* ---- brain pipeline ---- */
+const NODES = [
+ {i:"01", t:"Ma'lumotlar", h:"Kabinet va CRM bitta jadvalda", p:"Agent Meta Ads statistikasi va CRM bitimlarini olib, ularni bog'laydi: e'lon → ariza → bitim → to'lov.",
+  l:["Xarajat, ko'rsatuvlar, kliklar, lidlar — kampaniya, e'lon va soatlar bo'yicha","Bitim statuslari, rad etish sabablari, to'lovlar, menejerlar","E'lon ID va Facebook ariza ID bo'yicha bog'lanish","Qaysi rolik shunchaki ariza emas, pul keltirgani ko'rinadi"]},
+ {i:"02", t:"7 analizator", h:"Avval matematika hisoblaydi", p:"Raqamlar oddiy koddagi yettita mustaqil tekshiruvdan o'tadi. Bu bosqichda hech qanday «AI intuitsiyasi» yo'q — faqat chegaralar va statistika.",
+  l:["Anomaliyalar: arizasiz xarajat, CTR 30% dan ko'p tushishi","Kreativ charchashi: chastota ≥ 3, lid narxi 30% oshishi","Maqsadga nisbatan yetakchilar va autsayderlar","O'rganish bosqichi: 7 kunda 50 konversiya","Guruhlar orasida auditoriyalar kesishuvi","14 kunlik trend bo'yicha oy oxirigacha prognoz","Ishga tushirishdan oldin kreativni tekshirish: format, davomiylik"]},
+ {i:"03", t:"Bilimlar bazasi", h:"«Umuman reklama»ni emas, sizning biznesingizni biladi", p:"Agentda aynan sizning loyihangiz iqtisodi yozilgan hujjat bor. U marketingning har qanday umumiy qoidasidan muhimroq.",
+  l:["O'rtacha chek va maqsadli to'lov narxi","Chegaralar: qachon masshtablash, qachon o'chirish","Sotuv rejasidan kelib chiqqan byudjet formulasi","Meta 2026 qoidalari: Conversions API, lid-formalar, hodisalar sifati","Performance-marketing bo'yicha 1 100+ qatorli baza"]},
+ {i:"04", t:"Xotira", h:"Nima maslahat bergani va undan nima chiqqanini eslaydi", p:"Har bir taklif yozib boriladi: nima tavsiya qildi, siz nima qildingiz, natija qanday bo'ldi. Keyingi tahlil shundan boshlanadi.",
+  l:["«14 kunda shunga o'xshash 3 taklif qabul qilingan, 1 tasi o'tkazib yuborilgan»","Siz rad etgan maslahatni sababsiz takrorlamaydi","Avvalgi byudjet oshirish ish berganini ko'radi","Jamoa qanday o'zgarmasin, tarix sizda qoladi"]},
+ {i:"05", t:"Reja", h:"Claude qarorni yig'adi", p:"Claude modeli analizatorlar xulosalari, bilimlar bazasi va xotirani oladi — va uzun matn emas, tuzilgan reja qaytaradi.",
+  l:["Oy prognozi: rejadan ortda, rejada yoki rejadan oldinda","P0 / P1 / P2 ustuvorligidagi harakatlar","Har birida: nega, kutilayotgan natija, «agar...» ssenariysi","Bir vaqtda uchtadan ortiq shoshilinch harakat berilmaydi","Alohida — kuzatuvlar va haftalik vazifalar"]},
+ {i:"06", t:"Siz", h:"Oxirgi so'z — insonda", p:"Reja Telegram'ga keladi. Har bir harakat ostida uchta tugma. Yirik va bahsli qarorlar faqat tasdiqdan keyin bajariladi.",
+  l:["Qabul qilish · O'tkazib yuborish · 24 soatga qoldirish","Ads Manager'dagi kerakli e'longa to'g'ridan-to'g'ri havola","Agent noto'g'ri buyruqni rad etadi va raqamlar bilan tushuntiradi","Qaror xotiraga yoziladi — doira yopiladi"]}
+];
+const pipe = $("#pipe"), pipeD = $("#pipeD"); let pipeI = 0, pipeT;
+pipe.innerHTML = NODES.map((n,i) => `<button class="node" data-i="${i}"><u>${n.i}</u><b>${n.t}</b></button>`).join("");
+function showNode(i){ pipeI = i; $$(".node",pipe).forEach((n,j) => n.classList.toggle("on", j===i)); const n = NODES[i];
+  pipeD.innerHTML = `<div><div class="eyebrow">${n.i}-qadam</div><h3>${n.h}</h3><p>${n.p}</p></div><ul>${n.l.map((x,k) => `<li style="animation-delay:${k*.06}s">${x}</li>`).join("")}</ul>`; }
+pipe.onclick = e => { const b = e.target.closest(".node"); if(b){ clearInterval(pipeT); showNode(+b.dataset.i); } };
+showNode(0);
+seen(pipe, () => { if(!RM && innerWidth>860) pipeT = setInterval(() => showNode((pipeI+1)%NODES.length), 4200); });
+
+/* ---- playground ---- */
+const pg = {goal:$("#pgGoal"), cpl:$("#pgCpl"), spend:$("#pgSpend"), freq:$("#pgFreq")};
+function verdict(){
+  const g=+pg.goal.value, c=+pg.cpl.value, s=+pg.spend.value, f=+pg.freq.value, k=c/g;
+  $("#oGoal").textContent="$"+g.toFixed(2); $("#oCpl").textContent="$"+c.toFixed(2); $("#oSpend").textContent="$"+s; $("#oFreq").textContent=f.toFixed(1);
+  Object.values(pg).forEach(fill);
+  let v;
+  if(s>=20 && k>2) v={c:"var(--bad)",tag:"P0 · PAUZA",h:"E'lonni o'chirish",p:`Lid narxi maqsaddan ${k.toFixed(1).replace(".",",")} barobar yuqori, xarajat $${s}. Bundan keyin faqat qimmatlashadi — byudjetni yetakchilarga bergan ma'qul.`,r:"qoida: xarajat ≥ $20 va lid narxi > maqsaddan 2×"};
+  else if(f>=4.5) v={c:"var(--bad)",tag:"P0 · KREATIV",h:"Kreativ charchadi — almashtirish",p:`Chastota ${f.toFixed(1)}: auditoriya rolikni juda ko'p marta ko'rgan. Yangi byudjet emas, yangi kreativ kerak.`,r:"qoida: chastota ≥ 4,5 — kritik"};
+  else if(s<20) v={c:"#64748B",tag:"KUTAMIZ",h:"Baholashga hali erta",p:`Hozircha atigi $${s} sarflangan. E'lon yetarli ma'lumot to'plamaguncha agent xulosa qilmaydi — aks holda bo'lajak yetakchini o'chirib qo'yish mumkin.`,r:"qoida: pauza haqida qaror — $20 xarajatdan boshlab"};
+  else if(k<0.7 && f<3) v={c:"var(--ok)",tag:"P1 · MASSHTABLASH",h:"Byudjetni 20% oshirish",p:`Lid narxi maqsaddan ${Math.round((1-k)*100)}% past, chastota me'yorda. Algoritm o'rganishini buzmaslik uchun asta oshiramiz va to'lov narxini tekshiramiz.`,r:"qoida: lid narxi < maqsadning 0,7×, chastota < 3, qadam kuniga 20% dan oshmaydi"};
+  else if(f>=3) v={c:"var(--warn)",tag:"P1 · DIQQAT",h:"Kreativga o'rinbosar tayyorlash",p:`Chastota ${f.toFixed(1)} — charchashning ilk belgilari. Hozircha ishlayapti, lekin keyingi rolikni testga qo'yish vaqti keldi.`,r:"qoida: chastota ≥ 3,0 — ogohlantirish"};
+  else v={c:"var(--info)",tag:"ME'YOR",h:"Hech narsaga tegmaymiz",p:"Ko'rsatkichlar me'yor ichida. Ishlayotgan e'lon uchun eng yaxshisi — unga xalaqit bermaslik.",r:"qoida: har bir ortiqcha o'zgarish o'rganishni qayta boshlaydi"};
+  const el=$("#verdict"); el.style.setProperty("--c",v.c);
+  el.innerHTML=`<span class="tag">${v.tag}</span><h3>${v.h}</h3><p>${v.p}</p><div class="rule">${v.r}</div>`;
+}
+Object.values(pg).forEach(i => i.oninput = verdict); verdict();
+
+/* ---- mini app ---- */
+const ma = $("#ma");
+function maTab(t){ $$(".ma-b",ma).forEach(b => b.classList.toggle("on", b.dataset.t===t)); $$(".ma-tabs button",ma).forEach(b => b.classList.toggle("on", b.dataset.tab===t)); $$("#maList button").forEach(b => b.classList.toggle("on", b.dataset.tab===t)); }
+ma.addEventListener("click", e => { const b = e.target.closest("[data-tab],[data-go]"); if(b) maTab(b.dataset.tab||b.dataset.go); });
+$("#maList").onclick = e => { const b = e.target.closest("button"); if(b) maTab(b.dataset.tab); };
+const simR = $("#simR");
+function sim(){ const b=+simR.value, leads=Math.round(b*30/1.84), meet=Math.round(leads*.22), deals=Math.max(1,Math.round(meet*.23));
+  $("#simO").textContent="$"+b+" / kuniga"; $("#s1").textContent=leads; $("#s2").textContent=meet; $("#s3").textContent=deals; $("#s4").textContent="$"+Math.round(b*30/deals); fill(simR); }
+simR.oninput = sim; sim();
+
+const QA = [
+ {q:"Qaysi kreativ byudjetni yeyapti?", a:"«Narx» hook'i: bir ariza uchun maqsad $2 bo'lgani holda $6.40 sarflandi — birorta ariza yo'q. Qolgan uchta rolik me'yorda, eng yaxshisi — «Klinika keysi», shartnoma $41.\n\nUni o'chirib, byudjetini yetakchiga berishni taklif qilaman.", act:"Tasdiqlash: «Narx» hook'iga pauza", cf:"Kabinetda o'zgarish bo'ladi: «Narx» hook'i e'loniga pauza. Tasdiqlaysizmi?"},
+ {q:"Byudjetni kuniga $20 ga ko'tar", a:"Bunday qilmagan ma'qul. $10 → $20 — bu birdaniga +100%: algoritm qayta o'rganishga ketadi va ariza narxi oshadi.\n\nXavfsiz qadam — sutkasiga +30% dan oshmasin. Bugun maksimum $13. Ariza narxi $2 dan past tursa — ertaga yana ko'taramiz.", act:"Tasdiqlash: byudjet $10 → $13", cf:"Kabinetda o'zgarish bo'ladi: kunlik byudjet $10 → $13. Tasdiqlaysizmi?"},
+ {q:"Lidlarni qanday tezroq ishlash mumkin?", a:"Hozir arizadan birinchi qo'ng'iroqqacha — mediana 47 daqiqa, 12 ariza esa 15 daqiqadan ortiq kutmoqda.\n\nUch qadam: 1) tungi arizalarga (22–09) ertalab birinchi bo'lib qo'ng'iroq qilish; 2) menejerga 5-daqiqada eslatma yoqish; 3) arizalar cho'qqisi — seshanba 10–13, shu vaqtga ikkinchi odam qo'ying."}
+];
+const maChat = $("#maChat");
+function chatHome(){ maChat.innerHTML = `<div class="orb"></div><div class="c-intro"><b>Salom! Men AI-targetologman.</b>Kabinet, CRM va mijoz brifini bilaman. Kabinetda o'zim hech narsani o'zgartirmayman: harakatni taklif qilaman, siz tasdiqlaysiz.</div><div class="c-chips">${QA.map((x,i) => `<button data-q="${i}">${x.q}</button>`).join("")}</div>`; }
+chatHome();
+maChat.addEventListener("click", async e => {
+  const q = e.target.closest("[data-q]"), act = e.target.closest(".act:not(.ok)");
+  if(q){ const it = QA[+q.dataset.q]; maChat.innerHTML = "";
+    const u = document.createElement("div"); u.className="cm u"; u.textContent=it.q; maChat.append(u);
+    const a = document.createElement("div"); a.className="cm a"; a.textContent="O'ylayapman…"; maChat.append(a); await sleep(RM?0:900);
+    a.textContent=""; const words = it.a.split(/(\s+)/);
+    for(const w of words){ a.textContent += w; maChat.scrollTop = maChat.scrollHeight; if(!RM) await sleep(22); }
+    if(it.act){ const b = document.createElement("button"); b.className="act"; b.textContent="🛡 "+it.act; b.dataset.cf=it.cf; maChat.append(b); }
+    const back = document.createElement("div"); back.className="c-chips"; back.innerHTML='<button data-home>← Boshqa savollar</button>'; maChat.append(back); maChat.scrollTop = maChat.scrollHeight; }
+  else if(act){ const sh = document.createElement("div"); sh.className="sheet"; sh.innerHTML=`<div><p>${act.dataset.cf}</p><button data-n>Bekor qilish</button><button class="y" data-y>OK</button></div>`; ma.append(sh);
+    sh.onclick = ev => { if(ev.target.closest("[data-y]")){ act.className="act ok"; act.textContent="✓ Bajarildi"; } if(ev.target.closest("button")) sh.remove(); }; }
+  else if(e.target.closest("[data-home]")) chatHome();
+});
+
+/* ---- day ---- */
+const HRS = $("#hours"), hr = $("#hr"); let dayT;
+const EV = h => { const e = [];
+  if(h>=22 || h<8) e.push(["tun","Menejerlar uxlayapti — arizalar CRM'da to'planadi, ertalab navbatda birinchi bo'lib ketadi"],["nazorat","Arizasiz e'lon ertalabni kutmasdan avtostop bilan o'chiriladi"]);
+  if(h===8) e.push(["08:00","Lidlarni menejerlarga taqsimlash oynasi ochiladi"],["08:00","Tungi arizalar bo'sh menejerlarga taqsimlandi"]);
+  if(h===9) e.push(["09:00","Kechagi kun bo'yicha tonggi hisobot — butun jamoaga, har kimga o'z tilida"],["09:00","Kun vazifalari — xodimlar botida"]);
+  if(h>=9 && h<=22) e.push([`${String(h).padStart(2,"0")}:00`,"Soatlik xulosa: nechta lid keldi, taqsimlandi va ishlandi"]);
+  if(h>=8 && h<22) e.push(["5 va 10 daq","Lidni olmagan menejerga eslatma. Ikki marta o'tkazib yuborilsa — navbatchiga"]);
+  if(h>=10 && h<=20) e.push(["rahbarga","Sotuv bo'limining muddati o'tgan vazifalari ro'yxati"]);
+  if(h>=12 && h<=21) e.push(["tekshiruv","Xarajat sur'atini tekshirish: kunlik byudjetning 10% dan kami sarflangan bo'lsa — ogohlantirish"]);
+  if(h===20) e.push(["20:00","Kun yakuni — xodimlar botida"]);
+  if(h===22) e.push(["22:00","Taqsimlash oynasi yopiladi, navbatchilik rejimi"]);
+  return e; };
+HRS.innerHTML = Array.from({length:24}, (_,h) => `<i data-h="${h}" class="${h>=8&&h<22?"w":""} ${[9,20].includes(h)?"e":""}"></i>`).join("");
+function setHour(h){ hr.value=h; fill(hr); $("#clk").textContent=String(h).padStart(2,"0")+":00";
+  $("#clkS").textContent = h>=8&&h<22 ? "sotuv bo'limining ish vaqti" : "jamoa dam olmoqda, agent ishlayapti";
+  $$("i",HRS).forEach((i,j) => i.classList.toggle("on", j===h));
+  $("#evNow").innerHTML = EV(h).map((e,k) => `<li style="animation-delay:${k*.05}s"><b>${e[0]}</b>${e[1]}</li>`).join(""); }
+hr.oninput = () => { clearInterval(dayT); setHour(+hr.value); };
+HRS.onclick = e => { const i = e.target.closest("i"); if(i){ clearInterval(dayT); setHour(+i.dataset.h); } };
+setHour(9);
+seen($(".dayb"), () => { if(!RM) dayT = setInterval(() => setHour((+hr.value+1)%24), 2200); });
+
+/* ---- results ---- */
+const M = ["May","Iyun","Iyul","Avg","Sen","Okt"];
+const SPEND = ["$7,9K","$8,4K","$8,0K","$8,9K","$10,7K","$12,1K"];
+const SER = {
+  rev:{n:"Tushum", v:[590,945,900,902,1164,1040], f:v=>v+" mln"},
+  sales:{n:"Sotuvlar", v:[284,364,363,346,435,368], f:v=>v},
+  roas:{n:"Qaytim", v:[6.0,9.0,9.0,8.1,8.7,6.9], f:v=>String(v.toFixed(1)).replace(".",",")+"×"},
+  cpa:{n:"Sotuv narxi", v:[27.7,23.2,22.1,25.7,24.7,32.8], f:v=>"$"+String(v.toFixed(1)).replace(".",",")}
+};
+const CASES = [
+ {t:"Onlayn maktab №1", sub:"Kattalar uchun rus tili · O'zbekiston · AmoCRM", h:"Reklama byudjeti o'zgarmagan holda tushum bir oyda 1,6 barobar o'sdi", chart:true,
+  facts:[["590 → 945 <small>mln so'm</small>","May → iyun. Byudjet $8 ming atrofida qoldi. O'sishni Facebook va CRM orasidagi bo'shliq yopilgani hamda arizalarni ishlashdagi tartib berdi."],["10 893","arizani agent yarim yilda lid-formalardan topib, CRM'ga qaytardi. May oyida integratsiya arizalarning chorakdan yarmigachasini yo'qotayotgan edi."],["$39 va $301","lid narxi bir xil bo'lgan turli guruhlardagi to'lov narxi. Auditdan so'ng byudjet to'lov narxi bo'yicha qayta taqsimlandi."]],
+  note:"Manba: reklama kabineti va AmoCRM ma'lumotlari. Tushum — bitim yopilgan sana bo'yicha CRM'dagi butun tushum, kurs 12 500 so'm/$. Oktabr sentabrdan kuchsizroq — bu ham grafikda ko'rinadi: agent raqamlarni boricha ko'rsatadi."},
+ {t:"Onlayn maktab №2", sub:"Rus tili · O'zbekiston · Bitrix24", h:"Sifatsiz lidlar 2,3 barobar kamaydi, to'lov narxi $67 dan $37 ga tushdi",
+  facts:[["31,8% → 13,7%","iyundan avgustgacha sifatsiz lidlar ulushi — forma va auditoriyalar CRM ma'lumotlari asosida qayta qurilgandan so'ng."],["5,4×","sentabrda reklama qaytimi: $4 120 xarajat, 5 531 ariza, to'lov narxi $37 — bir oy oldin $67 edi."],["1 395","ariza Bitrix24'ga yetib bormagan — agent har soatlik solishtiruv bilan ularni sotuv bo'limiga qaytardi. Bungacha kuniga 11% atrofida yo'qolardi."]],
+  more:[["$12,4","noyabrda eng yaxshi lid-formadagi bitta to'lov narxi, o'rtachasi $32,6. Agent mijoz narxini har bir forma bo'yicha alohida hisoblaydi."],["71%","sotuvni 28 menejerdan 7 tasi qiladi. Agent arizalar o'sishi ularni ishlashga borib taqalishini ko'rsatdi — shundan so'ng oqim sotuv bo'limi quvvatiga moslab boshqarila boshlandi."],["2 ta raqam","har to'rtinchi arizada — agent menejerlar noto'g'ri raqamga qo'ng'iroq qilishiga sabab bo'lgan formalarni topib, tuzatdi."]],
+  note:"Manba: kabinet va Bitrix24 bo'yicha 2026-yil iyun–noyabr hisobotlari."},
+ {t:"Kontent-marketing maktabi", sub:"Onlayn kurs · O'zbekiston", h:"Lid $0,38 dan va oktabrning 20 kunida qaytim +90% atrofida",
+  facts:[["$0,38","1–20-oktabrdagi lid narxi: $809 xarajat, 2 106 lid, shundan 282 tasi kvalifikatsiyalangan."],["19,8 <small>mln so'm</small>","shu arizalardan tushum — 8 ta sotuv, to'liq bo'lmagan oyda reklama qaytimi +90% atrofida."],["2 653","arizani agent bir oyda o'zi CRM'ga o'tkazdi — standart integratsiya uzilib ishlagan paytda."]],
+  more:[["19 700 va 12 400","so'm — bitta liddan tushum: lid-forma va sayt. Agent sotuvlar bo'yicha hisoblab, trafikni formaga o'tkazdi."],["0 sotuv","— «chegirmali» kreativlar natijasi, lid narxi $1,52 bo'lgan holda. Yetakchi kreativ $0,70 dan 1 855 lid va 6 ta sotuv keltirdi."],["97%","CRM'dagi yangi «kompaniya» yozuvlari bo'sh bo'lib chiqdi, mijozlarning ishlaydigan raqamlari esa ular ichida yashiringan edi. Topildi va tuzatildi."]],
+  note:"Manba: reklama kabineti va CRM, 2026-yil iyun–oktabr."},
+ {t:"Bolalar uchun IT-maktab", sub:"Oflayn · Toshkent · 7 filial · AmoCRM", h:"Agent hisobotdagi lid narxi ikki barobar past ko'rsatilganini aniqladi",
+  facts:[["×2","— hodisalar ikki marta sanalgani sababli hisobotlarda lidlar shuncha oshirib ko'rsatilgan. Haqiqiy lid narxi ikki barobar yuqori chiqdi — qarorlar endi shunga qarab qabul qilinadi."],["$203","bitta mijoz uchun va $12 kvalifikatsiyalangan lid uchun — ilk bor «kabinet bo'yicha o'rtacha» emas, har bir kreativ bo'yicha hisoblandi."],["153","sotuv hodisasini agent Conversions API orqali Meta'ga qaytardi — algoritm arizalardan emas, xaridorlardan o'rganishi uchun."]],
+  more:[["$10–18","— agent o'chirishni taklif qilgan beshta e'londagi lid narxi. Byudjet yetakchiga o'tdi: kuniga $144 → $173."],["3 kun","ketma-ket bitta rolikning lid narxi o'sdi ($3,85 → $8,79) — haftalik byudjetni yeb qo'ymasidan pauza qilindi."],["38%","lid kvalifikatsiyalangan bo'lib chiqdi — Facebook'dagi 804 ariza CRM statuslari bilan solishtirildi."]],
+  note:"Manba: agent jurnali, 2026-yil fevral–mart. Ma'lumotlarda oylik tushum yo'q, shuning uchun u ko'rsatilmagan."}
+];
+const caseTabs = $("#caseTabs"), caseEl = $("#case");
+caseTabs.innerHTML = CASES.map((c,i) => `<button data-i="${i}">${c.t}</button>`).join("");
+function factHTML(f){ return f.map(x => `<div class="fact"><b>${x[0]}</b><p>${x[1]}</p></div>`).join(""); }
+function drawChart(k){ const s = SER[k], mx = Math.max(...s.v);
+  $(".chart",caseEl).innerHTML = s.v.map((v,i) => `<div class="col"><b>${s.f(v)}</b><i style="--d:${i*.07}s" data-h="${v/mx*82}"></i></div>`).join("");
+  $$(".seg button",caseEl).forEach(b => b.classList.toggle("on", b.dataset.k===k));
+  requestAnimationFrame(() => requestAnimationFrame(() => $$(".chart i",caseEl).forEach(i => i.style.height = i.dataset.h+"%"))); }
+function showCase(i){ const c = CASES[i]; $$("button",caseTabs).forEach((b,j) => b.classList.toggle("on", i===j));
+  caseEl.innerHTML = `<div class="case-h"><div><p>${c.sub}</p><h3 style="margin-top:10px;max-width:26ch">${c.h}</h3></div>${c.chart?`<div class="seg">${Object.entries(SER).map(([k,s]) => `<button data-k="${k}">${s.n}</button>`).join("")}</div>`:""}</div>`
+   + (c.chart?`<div class="chart"></div><div class="xl">${M.map((m,j) => `<div>${m}<small>reklama ${SPEND[j]}</small></div>`).join("")}</div>`:"")
+   + `<div class="facts">${factHTML(c.facts)}</div>` + (c.more?`<div class="facts" style="margin-top:14px">${factHTML(c.more)}</div>`:"");
+  $("#caseNote").textContent = c.note; if(c.chart) drawChart("rev"); }
+caseTabs.onclick = e => { const b = e.target.closest("button"); if(b) showCase(+b.dataset.i); };
+caseEl.addEventListener("click", e => { const b = e.target.closest(".seg button"); if(b) drawChart(b.dataset.k); });
+showCase(0); seen(caseEl, () => drawChart("rev"));
+
+/* ---- decisions ---- */
+const DEC = [
+ ["09.10","g","MASSHTABLASH","Byudjet — sotayotganlarga","To'lov narxi <b>$36–40</b> bo'lgan to'rtta guruh byudjetini oshirdi (maqsad $37). Umumiy byudjet: kuniga <b>$340 → $381</b>. Lid narxi bo'yicha bu guruhlar boshqalardan farq qilmasdi."],
+ ["26.09","y","QAYTARISH","O'zi oshirgan byudjetni ortga qaytardi","Bir kun oldin beshta guruh byudjetini 20–30% oshirgan edi. Bir sutkada lid narxi <b>26%</b> o'sdi, klikdan arizaga konversiya 9,7% dan 7,9% ga tushdi. Avvalgi holatga qaytardi."],
+ ["22.09","","PAUZA","Sotmaydigan kreativ","Rolik uchta auditoriyada <b>$513</b> sarflab, bitta sotuv keltirdi. O'chirildi, to'lov narxi $28 bo'lgan eng yaxshi auditoriyaga esa byudjet qo'shildi."],
+ ["17.10","y","FORMA","Lidlar nega sifatsizligini topdi","Arizalarning 15 foizida forma messenjersiz eski raqamni qo'yib yuborgan: ularda sifatlilar <b>5%, boshqalarda 39%</b> edi. Ishlaydigan raqam haqida majburiy savol qo'shdi."],
+ ["14.10","","SIFAT","Lidlar emas, to'lovlar bo'yicha baholaydi","A3 guruhi: 11% sifatli lid va 0 to'lov — pauzaga. A1 guruhi: 41% sifatli va 5 to'lov — byudjet oshirildi. Ikkalasida ham lid narxi me'yorda edi."],
+ ["16.11","","AKSIYADAN SO'NG","Aksiya guruhlarini o'z vaqtida to'xtatdi","Aksiyadan keyin uchta guruh bitta sotuvni <b>$155–230</b> ga berayotgan edi (chegara $100). Kuniga $249 ni pauzaga qo'ydi va sotuv narxi $25–43 bo'lgan bog'lamlarni qaytardi."]
+];
+$("#dec").innerHTML = DEC.map((d,i) => `<div class="d rv" style="--d:${i%3*.08}s"><div class="top"><span>${d[0]}.2026</span><span class="k ${d[1]}">${d[2]}</span></div><h3>${d[3]}</h3><p>${d[4]}</p></div>`).join("");
+$$("#dec .rv").forEach(e => io.observe(e));
+
+/* ---- TOOLS (new) ---- */
+const ttabs = $("#ttabs"), tool = $("#tool");
+ttabs.onclick = e => { const b = e.target.closest("button"); if(!b) return; const t = b.dataset.t;
+  $$("button",ttabs).forEach(x => x.classList.toggle("on", x===b)); $$(".tp",tool).forEach(p => p.classList.toggle("on", p.dataset.t===t)); };
+const V = id => +$("#"+id).value;
+const pct = n => (Math.round(n*10)/10).toString().replace(".",",")+"%";
+const money = n => n>=100 ? "$"+fmt(n) : "$"+n.toFixed(2);
+function unit(){
+  const chk=V("uChk"), mar=V("uMar")/100, cr=V("uCr")/100, res=V("uRes")/100;
+  $("#ouChk").textContent="$"+fmt(chk); $("#ouMar").textContent=pct(mar*100); $("#ouCr").textContent=pct(cr*100); $("#ouRes").textContent=pct(res*100);
+  const maxCPA=chk*mar, tCPA=maxCPA*(1-res), maxCPL=maxCPA*cr, tCPL=tCPA*cr;
+  $("#uT1").textContent=money(tCPL); $("#uT2").textContent=money(maxCPL); $("#uT3").textContent=money(maxCPA); $("#uT4").textContent=money(tCPA);
+  $("#uT5").textContent=(1/mar).toFixed(2).replace(".",",")+"×";
+  $("#uF").textContent=`formula: maks. CPA = chek × marja = $${fmt(chk)} × ${pct(mar*100)} · CPL = CPA × konversiya · maqsad = maks × (1 − ${pct(res*100)})`;
+}
+function bud(){
+  const plan=V("bPlan"), cpl=V("bCpl"), cr=V("bCr")/100, now=V("bNow");
+  $("#obPlan").textContent=fmt(plan); $("#obCpl").textContent="$"+cpl.toFixed(2); $("#obCr").textContent=pct(cr*100); $("#obNow").textContent="$"+fmt(now)+"/kun";
+  const leads=plan/cr, month=leads*cpl, day=month/30;
+  $("#bT1").textContent=money(day)+"/kun"; $("#bT2").textContent=fmt(leads); $("#bT3").textContent="$"+fmt(month);
+  const st=$("#bSteps");
+  if(day<=now){ $("#bT4").textContent="Hozirgi byudjet yetarli"; st.innerHTML=`<span class="last">$${fmt(now)} ≥ $${fmt(day)}</span>`; return; }
+  const n=Math.ceil(Math.log(day/now)/Math.log(1.2)); $("#bT4").textContent=n+" kun";
+  let v=now, arr=[]; for(let i=1;i<=n;i++){ v=Math.min(v*1.2, day); arr.push(v); }
+  const show = arr.length>10 ? [...arr.slice(0,7),"…",...arr.slice(-2)] : arr;
+  st.innerHTML = `<span>$${fmt(now)}</span>` + show.map((x,i) => x==="…" ? `<span>…</span>` : `<span class="${i===show.length-1?"last":""}">${arr.indexOf(x)+1}-kun · $${fmt(x)}</span>`).join("");
+}
+function leak(){
+  const L=V("lLeads"), cpl=V("lCpl"), lost=V("lLost")/100, junk=V("lJunk")/100, cr=V("lCr")/100, chk=V("lChk");
+  $("#olLeads").textContent=fmt(L); $("#olCpl").textContent="$"+cpl.toFixed(2); $("#olLost").textContent=pct(lost*100); $("#olJunk").textContent=pct(junk*100);
+  $("#olCr").textContent=pct(cr*100)+" · $"+fmt(chk);
+  const lostN=L*lost, lostUsd=lostN*cpl, junkUsd=L*(1-lost)*junk*cpl, lostSales=lostN*(1-junk)*cr;
+  $("#lT1").textContent="$"+fmt(lostUsd+junkUsd); $("#lT2").textContent=fmt(lostN)+" · $"+fmt(lostUsd); $("#lT3").textContent="$"+fmt(junkUsd);
+  $("#lT4").textContent=lostSales<10 ? lostSales.toFixed(1).replace(".",",") : fmt(lostSales); $("#lT5").textContent="$"+fmt(lostSales*chk);
+}
+const DYN = {uCmp:"{{campaign.name}}", uCnt:"{{ad.name}}", uTrm:"{{adset.name}}"}, STAT = {uCmp:"kurs_noyabr", uCnt:"video_klinika", uTrm:"25-45_toshkent"};
+function setDyn(on){ Object.keys(DYN).forEach(k => $("#"+k).value = on ? DYN[k] : STAT[k]); utm(); }
+function utm(){
+  const base=$("#uUrl").value.trim() || "https://example.uz";
+  const p=[["utm_source",$("#uSrc").value],["utm_medium",$("#uMed").value],["utm_campaign",$("#uCmp").value],["utm_content",$("#uCnt").value],["utm_term",$("#uTrm").value]].filter(x => x[1].trim());
+  const enc = v => /^\{\{.*\}\}$/.test(v) ? v : encodeURIComponent(v.trim());
+  const qs=p.map(([k,v]) => k+"="+enc(v)).join("&"), sep=base.includes("?")?"&":"?";
+  const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $("#uOut").dataset.v = base+sep+qs;
+  $("#uOut").innerHTML = esc(base)+sep+p.map(([k,v]) => `${k}=<u>${esc(enc(v))}</u>`).join("&amp;");
+}
+$("#uDyn").onchange = e => setDyn(e.target.checked);
+["uUrl","uSrc","uMed","uCmp","uCnt","uTrm"].forEach(id => $("#"+id).addEventListener("input", utm));
+$("#uSrc").addEventListener("change", utm); $("#uMed").addEventListener("change", utm);
+$("#uCopy").onclick = async () => { const b=$("#uCopy"), v=$("#uOut").dataset.v; let ok=false;
+  try{ await navigator.clipboard.writeText(v); ok=true; }catch(e){ try{ const r=document.createRange(); r.selectNodeContents($("#uOut")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); ok=document.execCommand("copy"); }catch(_){} }
+  b.textContent = ok ? "✓ Nusxalandi" : "Belgilandi — Ctrl+C"; b.classList.toggle("ok", ok); setTimeout(() => { b.textContent="⧉ Nusxalash"; b.classList.remove("ok"); }, 1800); };
+[["unit",unit],["bud",bud],["leak",leak]].forEach(([t,fn]) => { const p=$(`.tp[data-t="${t}"]`); $$("input[type=range]",p).forEach(i => { i.addEventListener("input", () => { fill(i); fn(); }); fill(i); }); fn(); });
+setDyn(true);
+
+/* keyboard: arrows switch sections */
+addEventListener("keydown", e => { if(e.target.matches("input,select")) return; if(e.key!=="ArrowRight" && e.key!=="ArrowLeft") return;
+  const cur = dotEls.findIndex(d => d.classList.contains("on")), n = Math.max(0, Math.min(secs.length-1, cur + (e.key==="ArrowRight"?1:-1)));
+  secs[n].scrollIntoView(); });
+</script>
+</body>
+</html>
