@@ -21,7 +21,7 @@ if (!fs.existsSync(envPath)) {
   const ids = (await rl.question("2) Sizning Telegram ID (@userinfobot dan): ")).trim();
   const ai = (await rl.question("3) ANTHROPIC_API_KEY (ixtiyoriy, Enter — o'tkazib yuborish): ")).trim();
   rl.close();
-  fs.writeFileSync(envPath, `BOT_TOKEN=${bot}\nADMIN_IDS=${ids}\nANTHROPIC_API_KEY=${ai}\nANTHROPIC_MODEL=claude-sonnet-5-5\nPORT=8080\nPUBLIC_URL=\nMETA_API_VERSION=v23.0\nTZ_NAME=Asia/Tashkent\nDB_PATH=./data/colba-target.db\n`, { mode: 0o600 });
+  fs.writeFileSync(envPath, `BOT_TOKEN=${bot}\nADMIN_IDS=${ids}\nANTHROPIC_API_KEY=${ai}\nANTHROPIC_MODEL=claude-sonnet-5-5\nPORT=8080\nPUBLIC_URL=\nMETA_API_VERSION=v27.0\nTZ_NAME=Asia/Tashkent\nDB_PATH=./data/colba-target.db\n`, { mode: 0o600 });
 }
 const env = Object.fromEntries(fs.readFileSync(envPath, "utf8").split(/\r?\n/).map(l => l.match(/^([A-Z0-9_]+)=(.*)$/)).filter(Boolean).map(m => [m[1], m[2]]));
 const port = env.PORT || "8080";

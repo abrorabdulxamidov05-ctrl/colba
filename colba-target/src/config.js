@@ -18,7 +18,7 @@ export const config = {
   adminIds: (env.ADMIN_IDS || "").split(",").map(s => s.trim()).filter(Boolean).map(Number),
   anthropicKey: env.ANTHROPIC_API_KEY || "",
   anthropicModel: env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-  metaVersion: env.META_API_VERSION || "v23.0",
+  metaVersion: env.META_API_VERSION || "v27.0",
   tz: env.TZ_NAME || "Asia/Tashkent",
   dbPath: env.DB_PATH || "./data/colba-target.db",
   devAuthUser: env.NODE_ENV !== "production" && env.DEV_AUTH_USER ? Number(env.DEV_AUTH_USER) : 0,
