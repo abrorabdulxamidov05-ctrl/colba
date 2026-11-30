@@ -18,6 +18,18 @@ Qo'llanadigan qoidalar `public/core.js` faylida. Server ham, Mini App ham shu fa
 
 ---
 
+## 0. O'z kompyuteringizda ishlatish (telefon + kompyuter, tekin)
+
+1. https://nodejs.org dan **Node.js LTS** ni o'rnating.
+2. Kodni yuklab oling: https://github.com/abrorabdulxamidov05-ctrl/colba/archive/refs/heads/claude/target-kabinet.zip va arxivdan chiqaring.
+3. `colba-target` papkasini oching:
+   - **Windows:** `start.bat` ni ikki marta bosing.
+   - **Mac:** Terminal'da `bash start.command` buyrug'ini ishga tushiring.
+4. Birinchi marta bot tokeni va Telegram ID'ingiz so'raladi.
+5. Oynada `https://….trycloudflare.com` manzili chiqadi. Telegram'da botga /start yozing va «Colba Target'ni ochish» tugmasini bosing. Mini App telefonda ham, kompyuterdagi Telegram'da ham ochiladi.
+
+Oyna ochiq va kompyuter yoqiq turganda ishlaydi. 24/7 ishlashi uchun keyinroq serverga o'tkazasiz.
+
 ## 1. Tekin sinov (server kerak emas)
 
 ```bash
@@ -63,7 +75,13 @@ target.sizningdomen.uz {
 2. @BotFather → `/setmenubutton` → manzil: `PUBLIC_URL`.
 3. O'z ID'ingizni @userinfobot dan oling va `ADMIN_IDS` ga yozing.
 
-**Meta Ads** (Mini App → Ko'proq → Sozlamalar)
+**Meta Ads — tez yo'l (sinov uchun, 60 kun amal qiladi)**
+1. developers.facebook.com → My Apps → Create App → turi «Business».
+2. Tools → Graph API Explorer → ilovangizni tanlang → ruxsatlarni qo'shing: `ads_read`, `ads_management`, `leads_retrieval`, `pages_show_list`, `pages_read_engagement` → Generate Access Token.
+3. Tokenni Access Token Debugger'ga qo'ying → «Extend Access Token» → 60 kunlik token hosil bo'ladi.
+4. Reklama kabineti ID'si Ads Manager manzilida turadi: `act=123456789`.
+
+**Meta Ads — doimiy token** (Mini App → Ko'proq → Sozlamalar)
 1. business.facebook.com → Business Settings → System users → Add → Admin.
 2. Assign assets: reklama kabineti va Facebook sahifasi.
 3. Generate token. Kerakli ruxsatlar: `ads_read`, `ads_management`, `leads_retrieval`, `pages_read_engagement`, `pages_show_list`.

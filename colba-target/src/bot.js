@@ -120,6 +120,8 @@ export function startBot() {
     { command: "creatives", description: "Kreativlar reytingi" }, { command: "missing", description: "CRM'ga yetib bormagan arizalar" },
     { command: "sync", description: "Ma'lumotni yangilash" }, { command: "start", description: "Yordam va Mini App" },
   ]).catch(() => {});
+  // Barcha chatlar uchun menyu tugmasi — Mini App (manzil o'zgarsa ham avtomatik yangilanadi)
+  if (appUrl()) bot.api.setChatMenuButton({ menu_button: { type: "web_app", text: "Colba Target", web_app: { url: appUrl() } } }).catch(() => {});
   bot.start({ drop_pending_updates: true, onStart: me => console.log(`Bot ishga tushdi: @${me.username}`) });
   return bot;
 }
