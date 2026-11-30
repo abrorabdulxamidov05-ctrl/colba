@@ -4,12 +4,12 @@ import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { config, mergeCfg } from "./config.js";
-import { all, get, run, getProject, projectsFor, roleFor, createProject, saveProjectCfg, kvGet, logEvent } from "./db.js";
+import { all, get, run, tx, getProject, projectsFor, roleFor, createProject, saveProjectCfg, kvGet, logEvent } from "./db.js";
 import { analyzeProject, openDecisions, journal, aiData, makeDecisions } from "./analyze.js";
 import { resolveDecision } from "./actions.js";
 import { syncAll, pushMissing } from "./sync.js";
 import { aiEnabled, aiPlan, aiChat } from "./ai.js";
-import { reportText } from "../public/core.js";
+import { reportText, parseAdsCsv } from "../public/core.js";
 import { Meta } from "./meta.js";
 import { Amo } from "./amocrm.js";
 
@@ -35,7 +35,7 @@ function publicCfg(cfg) { const c = structuredClone(cfg); for (const [a, b] of S
 
 export function startServer() {
   const app = express();
-  app.use(express.json({ limit: "1mb" }));
+  app.use(express.json({ limit: "15mb" }));
   app.use(express.static(path.join(__dir, "../public"), { extensions: ["html"], maxAge: "5m" }));
 
   // --- auth ---
@@ -90,6 +90,23 @@ export function startServer() {
     const text = await aiPlan(aiData(req.p, req.body.period || "7d")); logEvent(req.p.id, "ai", "AI-reja tuzildi"); res.json({ text });
   }));
   app.post("/api/p/:id/ai/chat", proj(), wrap(async (req, res) => res.json({ text: await aiChat(aiData(req.p, req.body.period || "7d"), req.body.messages || []) })));
+
+  // --- Ads Manager CSV import (API tokensiz ishlash uchun) ---
+  app.post("/api/p/:id/import/ads", proj("editor"), (req, res) => {
+    const r = parseAdsCsv(String(req.body.text || ""));
+    if (!r.rows.length) return res.status(400).json({ error: r.warnings.join(" ") || "Fayl o'qilmadi" });
+    tx(() => {
+      const ids = [...new Set(r.rows.map(x => x.ad_id))];
+      for (const d of r.days) for (const id of ids) run("DELETE FROM ad_daily WHERE project_id=? AND date=? AND ad_id=?", req.p.id, d, id);
+      const ins = `INSERT INTO ad_daily(project_id,date,ad_id,ad_name,adset_id,adset_name,campaign_id,campaign_name,spend,impressions,reach,clicks,link_clicks,leads,video3s,thruplay,frequency) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`;
+      for (const x of r.rows) run(ins, req.p.id, x.date, x.ad_id, x.ad_name, x.adset_id, x.adset_name, x.campaign_id, x.campaign_name, x.spend, x.impressions, x.reach, x.clicks, x.link_clicks, x.leads, x.video3s, x.thruplay, x.frequency);
+      for (const a of r.ads) run(`INSERT INTO ads(project_id,ad_id,name,status,adset_id,adset_name,campaign_id,campaign_name,thumb,body,adset_budget,updated_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+        ON CONFLICT(project_id,ad_id) DO UPDATE SET name=excluded.name,status=excluded.status,adset_name=excluded.adset_name,campaign_name=excluded.campaign_name,updated_at=excluded.updated_at`,
+        req.p.id, a.ad_id, a.name, a.status, a.adset_id, a.adset_name, a.campaign_id, a.campaign_name, "", "", 0, Date.now());
+    });
+    logEvent(req.p.id, "man", `CSV import: ${r.ads.length} e'lon, ${r.days.length} kun (${r.days[0]} — ${r.days.at(-1)})`);
+    res.json({ ads: r.ads.length, rows: r.rows.length, days: r.days, warnings: r.warnings });
+  });
 
   // --- sozlamalar ---
   app.get("/api/p/:id/settings", proj("admin"), (req, res) => res.json({

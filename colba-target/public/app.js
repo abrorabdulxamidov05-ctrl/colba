@@ -1,5 +1,5 @@
 // Colba Target — Telegram Mini App
-import { analyze, forecast, reportText, aiPayload, AI_SYSTEM, AI_PLAN, fmt, usd, pct, targets } from "./core.js";
+import { analyze, forecast, reportText, aiPayload, AI_SYSTEM, AI_PLAN, fmt, usd, pct, targets, parseAdsCsv } from "./core.js";
 
 const TG = window.Telegram?.WebApp;
 const initData = TG?.initData || "";
@@ -9,7 +9,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
 const haptic = t => { try { TG?.HapticFeedback?.impactOccurred(t || "light"); } catch {} };
 const LBL = { today: "Bugun", yesterday: "Kecha", "7d": "7 kun", "14d": "14 kun", "30d": "30 kun", month: "Shu oy" };
-const S = { view: "home", period: "7d", pid: null, me: null, demo: false, sort: "score", lvl: "ads", chat: [], ai: null, more: "log", busy: false };
+const S = { view: "home", period: "7d", pid: null, me: null, demo: false, sort: "score", lvl: "ads", chat: [], ai: null, more: "imp", busy: false };
 let sample = null, DEMO = null;
 const app = $("#app");
 
@@ -50,7 +50,8 @@ async function demoApi(path, method, body = {}) {
   const P = DEMO.project, ev = (type, text) => DEMO.events.unshift({ created_at: Date.now(), type, text });
   const A = () => demoA(period);
   if (p === "/api/me") return { user: { id: 0, first_name: "Mehmon" }, isAdmin: true, ai: !!sample, projects: [{ id: 1, name: P.name, role: "admin" }] };
-  if (p.endsWith("/overview")) { const a = A(); return { project: { id: 1, name: P.name, code: P.code, role: "admin", connected: { meta: true, amo: true, tg: true } }, period: a.period, T: a.T, tot: a.tot, forecast: a.forecast, funnel: a.funnel, series: a.series, badges: a.badges, hasQ: a.hasQ,
+  if (p.endsWith("/overview") && DEMO.imported) DEMO.project.connected = { meta: false, amo: false, tg: false };
+  if (p.endsWith("/overview")) { const a = A(); return { project: { id: 1, name: P.name, code: P.code, role: "admin", connected: DEMO.imported ? { meta: false, amo: false, tg: false } : { meta: true, amo: true, tg: true } }, period: a.period, T: a.T, tot: a.tot, forecast: a.forecast, funnel: a.funnel, series: a.series, badges: a.badges, hasQ: a.hasQ,
     badgeAds: Object.fromEntries(Object.entries(a.badges).map(([k, id]) => [k, id && a.ads.find(x => x.ad_id === id)])), missing: { n: a.missing.n, fb: a.missing.fb }, decisions: DEMO.dec.filter(d => d.status === "new").sort((x, y) => x.pr - y.pr), lastSync: DEMO.lastSync, report: reportText(P, a, a.period.label) }; }
   if (p.endsWith("/creatives")) { const a = A(); return { ads: a.ads, adsets: a.adsets, campaigns: a.campaigns, badges: a.badges, T: a.T, hasQ: a.hasQ }; }
   if (p.endsWith("/leads")) { const a = A(); return { missing: a.missing, reasons: a.reasons, managers: a.managers, funnel: a.funnel, tot: a.tot, hasQ: a.hasQ }; }
@@ -71,8 +72,12 @@ async function demoApi(path, method, body = {}) {
     msgs[0] = { role: "user", content: `${AI_SYSTEM}\n\nLoyiha ma'lumotlari (JSON):\n${JSON.stringify(data)}\n\nSavol: ${msgs[0].content}` };
     const r = await sample(msgs, { modelTier: "default", cache: false }); return { text: r.text };
   }
+  if (p.endsWith("/import/ads")) { const r = parseAdsCsv(body.text || ""); if (!r.rows.length) throw new Error(r.warnings.join(" ") || "Fayl o'qilmadi");
+    DEMO.data.rows = r.rows; DEMO.data.ads = r.ads; DEMO.data.crm = []; DEMO.data.fb = []; DEMO.dec = []; P.name = "Mening reklamam (CSV)"; DEMO.imported = true;
+    ev("man", `CSV import: ${r.ads.length} e'lon, ${r.days.length} kun`); demoDecisions();
+    if (!body.restore) try { localStorage.setItem("ct-csv", body.text); } catch {} return { ads: r.ads.length, rows: r.rows.length, days: r.days, warnings: r.warnings }; }
   if (p.endsWith("/settings") && method === "GET") return { name: P.name, code: P.code, cfg: P.cfg, statuses: DEMO.data.statuses, members: DEMO.members, bot: false };
-  if (p.endsWith("/settings") && method === "PUT") { for (const k of Object.keys(body.cfg || {})) P.cfg[k] = typeof P.cfg[k] === "object" ? { ...P.cfg[k], ...body.cfg[k] } : body.cfg[k]; if (body.name) P.name = body.name; ev("man", "Sozlamalar yangilandi"); return { ok: true }; }
+  if (p.endsWith("/settings") && method === "PUT") { for (const k of Object.keys(body.cfg || {})) P.cfg[k] = typeof P.cfg[k] === "object" ? { ...P.cfg[k], ...body.cfg[k] } : body.cfg[k]; if (body.name) P.name = body.name; ev("man", "Sozlamalar yangilandi"); try { localStorage.setItem("ct-cfg", JSON.stringify({ name: P.name, cfg: P.cfg })); } catch {} return { ok: true }; }
   if (p.endsWith("/members") && method === "POST") { DEMO.members = DEMO.members.filter(m => m.tg_id !== +body.tg_id).concat({ tg_id: +body.tg_id, role: body.role }); return { ok: true }; }
   if (/\/members\/\d+$/.test(p)) { DEMO.members = DEMO.members.filter(m => m.tg_id !== +p.split("/").pop()); return { ok: true }; }
   if (p.endsWith("/test")) return { meta: "demo rejim (namuna ma'lumot)", amo: "demo rejim (namuna ma'lumot)", ai: sample ? "✓ claude.ai orqali" : "claude.ai'da ochilganda ishlaydi" };
@@ -87,7 +92,7 @@ const periods = () => chips(S.period, Object.entries(LBL), "per");
 const cls = (v, good, bad) => !v ? "" : v <= good ? "g" : v > bad ? "r" : "";
 const projSel = () => S.me.projects.length ? `<select class="psel" id="psel" aria-label="Loyiha">${S.me.projects.map(p => `<option value="${p.id}" ${p.id === S.pid ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select>` : "";
 const hero = (inner, n = 10) => `<header class="hero">${bubbles(n)}<div class="hrow"><span class="logo">${LOGO}Colba Target</span>${projSel()}</div>${inner}</header>`;
-const demoNote = () => S.demo ? `<div class="demo"><b>Sinov rejimi.</b> Bu namuna ma'lumotlar. Serverga o'rnatib, Meta va AmoCRM'ni ulasangiz, shu ekranlarda o'z raqamlaringiz chiqadi.</div>` : "";
+const demoNote = () => S.demo ? (DEMO.imported ? `<div class="demo"><b>Sinov rejimi · sizning CSV.</b> Fayl faqat shu brauzerda saqlanadi. Sifat va sotuv uchun AmoCRM kerak — serverga o'rnatilgach ulanadi.</div>` : `<div class="demo"><b>Sinov rejimi.</b> Bu namuna ma'lumotlar. O'z reklamangizni ko'rish uchun Ko'proq → <b>Import</b> bo'limidan Ads Manager CSV faylini yuklang.</div>`) : "";
 const ago = ms => { if (!ms) return "hali yo'q"; const m = Math.round((Date.now() - ms) / 60000); return m < 1 ? "hozirgina" : m < 60 ? m + " daq oldin" : Math.round(m / 60) + " soat oldin"; };
 const thumb = a => `<div class="th" style="${a.thumb && /^https:/.test(a.thumb) ? `background-image:url('${esc(a.thumb)}')` : `--g:linear-gradient(160deg,${esc(a.grad || "#1689BF,#0D3B51")})`}">${a.thumb ? "" : "▶"}${a.score != null ? `<span class="sc">${a.score}</span>` : ""}</div>`;
 const BADGE = { leads: "📈 Eng ko'p lid", quality: "💎 Eng sifatli", sales: "🏆 Eng ko'p sotuv", cheap: "💰 Eng arzon sotuv", worst: "⚠️ Eng yomoni" };
@@ -108,6 +113,7 @@ async function vHome() {
     ${kp("CRM'da", fmt(t.crm), o.hasQ ? `sifatli ${pct(t.qRate * 100)}` : "sifat sozlanmagan", "", 1.5)}${kp("CPQL", usd(t.cpql), `sifatli: ${fmt(t.qual)}`, "", 2)}${kp("Sotuv", fmt(t.won), `konversiya ${pct((t.winRate || 0) * 100)}`, "", 2.5)}
     ${kp("CPA", usd(t.cpa), `maqsad ${usd(T.tCPA)}`, cls(t.cpa, T.tCPA, T.maxCPA), 3)}${kp("ROAS", t.roas ? t.roas.toFixed(1).replace(".", ",") + "×" : "—", `tushum ${usd(t.revenue)}`, t.roas ? (t.roas >= T.be ? "g" : "r") : "", 3.5)}</div>`, 14)
   + demoNote() + `<div class="main">
+    ${!t.spend ? `<section class="card"><h2>Hali reklama ma'lumoti yo'q</h2><p class="muted" style="margin:6px 0 12px;font-size:14px">Meta token ulanguncha Ads Manager'dan CSV eksportni yuklab, darhol tahlil qilishingiz mumkin.</p><button class="btn p" data-goimp>📄 CSV import</button></section>` : ""}
     ${o.missing.n ? `<div class="alert"><b>${o.missing.n}</b><div style="flex:1"><h3>ariza CRM'ga yetib bormagan</h3><p class="note">Facebook'da ${o.missing.fb} ta lid · pul to'langan, lekin hech kim qo'ng'iroq qilmagan</p></div>${ed ? `<button class="btn p sm" id="push">Yuklash</button>` : ""}</div>` : ""}
     <section class="card"><div class="ch"><div><h2>Hozir nima qilish kerak</h2><p>Qoidalar bo'yicha · bir vaqtda 3 tagacha</p></div>${ed ? `<button class="btn s sm" id="refDec">↻</button>` : ""}</div>
       ${o.decisions.length ? o.decisions.slice(0, 3).map(d => `<div class="dec" style="--c:${dc[vc(d)]}"><div class="row" style="justify-content:space-between"><b class="tag t-${vc(d)}">${esc(d.tag)}</b></div><h3>${esc(d.ad_name)}</h3><p>${esc(d.why)}</p><div class="act"><b>Harakat:</b> ${esc(d.act)}</div>
@@ -128,6 +134,7 @@ async function vHome() {
 }
 function bindHome() {
   $("#cpRep")?.addEventListener("click", () => copy($(".main .ai").textContent));
+  $("[data-goimp]")?.addEventListener("click", () => { S.view = "more"; S.more = "imp"; render(); });
   $("#push")?.addEventListener("click", async e => { e.target.disabled = true; try { const r = await api(`/api/p/${S.pid}/missing/push`, { method: "POST", body: {} }); haptic("medium"); toast(`✓ ${r.pushed} ta ariza CRM'ga yuklandi`); } catch (err) { toast("Xato: " + err.message); } render(); });
   $("#refDec")?.addEventListener("click", async () => { await api(`/api/p/${S.pid}/refresh-decisions`, { method: "POST", body: {} }); toast("Qoidalar qayta tekshirildi"); render(); });
   $("#sync")?.addEventListener("click", async e => { e.target.disabled = true; e.target.textContent = "🔄 Yangilanmoqda…"; try { await api(`/api/p/${S.pid}/sync`, { method: "POST", body: {} }); toast("✓ Yangilandi"); } catch (err) { toast(err.message); } render(); });
@@ -211,9 +218,22 @@ function bindAi() {
 
 /* ---- Ko'proq: jurnal, sozlamalar, asboblar ---- */
 async function vMore() {
-  const tabs = [["log", "Jurnal"], ["set", "Sozlamalar"], ["tools", "Asboblar"]];
+  const tabs = [["imp", "Import"], ["log", "Jurnal"], ["set", "Sozlamalar"], ["tools", "Asboblar"]];
   let body = "";
-  if (S.more === "log") {
+  if (S.more === "imp") {
+    body = `<section class="card"><div class="ch"><div><h2>Ads Manager'dan CSV import</h2><p>Token va API kerak emas — eksport qilingan faylni yuklang</p></div></div>
+      <ol style="margin:0 0 14px;padding-left:20px;font-size:14px;line-height:1.7;color:var(--t2)">
+        <li>Ads Manager'da <b>«Объявления»</b> (Ads) tabini oching va sanani tanlang (masalan, oxirgi 30 kun).</li>
+        <li><b>«Разбивка» → «По времени» → «День»</b> ni tanlang — kunlar bo'yicha tahlil aniq chiqadi.</li>
+        <li>Ustunlarda bo'lsin: sarf, показы, охват, частота, клики по ссылке, <b>лиды</b> (yoki результаты).</li>
+        <li><b>«Отчеты» → «Экспорт данных таблицы» → CSV</b> ni bosing va faylni shu yerga yuklang.</li></ol>
+      <label class="btn p wide" style="cursor:pointer">📄 CSV faylni tanlash<input type="file" id="csvF" accept=".csv,.tsv,.txt,text/csv" style="display:none"></label>
+      <p class="note" style="margin:10px 0 6px">yoki jadvalni Ads Manager'dan nusxalab shu yerga joylang:</p>
+      <div class="fld"><textarea id="csvT" rows="5" placeholder="Название объявления, Потраченная сумма (USD), Лиды…"></textarea></div>
+      <button class="btn s" id="csvGo" style="margin-top:8px">Import qilish</button>
+      <div id="csvOut" class="note" style="margin-top:12px;white-space:pre-wrap"></div></section>
+      <section class="card"><h2>Keyin nima?</h2><p class="muted" style="margin-top:6px;font-size:14px">Import tugagach, <b>Sozlamalar</b>da o'rtacha chek, marja va konversiyani kiriting — maqsadli CPL va qoidalar shunga moslashadi. So'ng Bosh va Kreativlar bo'limlarini oching.</p></section>`;
+  } else if (S.more === "log") {
     const J = await api(`/api/p/${S.pid}/journal`);
     const K = { ok: ["QABUL", "ok"], skip: ["O'TKAZILDI", "mut"], snz: ["KEYINROQ", "warn"], push: ["CRM", "info"], capi: ["CAPI", "info"], ai: ["AI", "info"], man: ["QO'LDA", "info"], error: ["XATO", "bad"] };
     body = `<section class="card"><div class="ch"><div><h2>Qarorlar jurnali</h2><p>Har bir harakat — sababi va natijasi bilan</p></div></div>${J.events.length ? `<div class="ml" style="max-height:none">${J.events.map(e => `<div style="display:grid;gap:4px;justify-content:stretch"><span class="row" style="justify-content:space-between"><b class="tag t-${(K[e.type] || K.man)[1]}">${(K[e.type] || K.man)[0]}</b><small>${new Date(e.created_at).toLocaleString("uz-UZ", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" })}</small></span><span>${esc(e.text)}</span></div>`).join("")}</div>` : `<p class="note">Hali yozuv yo'q.</p>`}</section>`;
@@ -246,6 +266,15 @@ async function vMore() {
 }
 function bindMore() {
   $$("[data-more]").forEach(b => b.addEventListener("click", () => { S.more = b.dataset.more; render(); }));
+  if (S.more === "imp") {
+    const go = async text => { const out = $("#csvOut"); if (!text.trim()) return toast("Fayl yoki matn kerak"); out.textContent = "O'qilmoqda…";
+      try { const r = await api(`/api/p/${S.pid}/import/ads`, { method: "POST", body: { text } }); haptic("medium");
+        out.textContent = `✅ ${r.ads} ta e'lon, ${r.rows} qator, ${r.days.length} kun (${r.days[0]} — ${r.days.at(-1)})` + (r.warnings.length ? "\n\n⚠️ " + r.warnings.join("\n⚠️ ") : "") + "\n\nEndi Bosh va Kreativlar bo'limlarini oching.";
+        toast("✓ Import tugadi"); if (S.demo) await loadMe(); if (r.days.length) { const span = (Date.parse(r.days.at(-1)) - Date.parse(r.days[0])) / 864e5; S.period = span > 13 ? "30d" : span > 6 ? "14d" : "7d"; } }
+      catch (err) { out.textContent = "❌ " + err.message; } };
+    $("#csvF").addEventListener("change", async e => { const f = e.target.files[0]; if (!f) return; if (f.size > 14e6) return toast("Fayl juda katta (14 MB dan oshmasin)"); go(await f.text()); });
+    $("#csvGo").addEventListener("click", () => go($("#csvT").value));
+  }
   if (S.more === "tools") {
     const utm = () => { const base = $("#uUrl").value.trim() || "https://example.uz", q = "utm_source={{site_source_name}}&utm_medium=paid_social&utm_campaign={{campaign.name}}&utm_term={{adset.name}}&utm_content={{ad.id}}"; $("#uOut").textContent = base + (base.includes("?") ? "&" : "?") + q; $("#uOut").dataset.q = q; };
     $("#uUrl").addEventListener("input", utm); utm(); $("#uC1").onclick = () => copy($("#uOut").textContent); $("#uC2").onclick = () => copy($("#uOut").dataset.q);
@@ -300,7 +329,9 @@ async function boot() {
     if (initData && err.status === 401) { app.innerHTML = `<div class="main"><section class="card"><h2>Kirish rad etildi</h2><p class="muted">Botni qayta oching yoki admin bilan bog'laning.</p></section></div>`; return; }
     const { generateDemo } = await import("./demo.js");
     DEMO = generateDemo(); DEMO.dec = []; DEMO.decId = 1; DEMO.members = [{ tg_id: 123456789, role: "editor" }]; DEMO.lastSync = Date.now() - 12 * 60000;
-    S.demo = true; demoDecisions(); await loadMe();
+    S.demo = true;
+    try { const c = JSON.parse(localStorage.getItem("ct-cfg") || "null"); if (c) { DEMO.project.cfg = { ...DEMO.project.cfg, ...c.cfg }; } const t = localStorage.getItem("ct-csv"); if (t) await demoApi("/api/p/1/import/ads", "POST", { text: t, restore: true }); if (c?.name) DEMO.project.name = c.name; } catch {}
+    demoDecisions(); await loadMe();
   }
   let saved = 0; try { saved = +localStorage.getItem("ct-pid"); } catch {}
   const qp = +new URLSearchParams(location.search).get("p");

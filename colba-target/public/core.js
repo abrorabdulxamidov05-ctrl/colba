@@ -177,3 +177,90 @@ export const AI_PLAN = `Quyidagi ma'lumot bo'yicha reja yoz:
 3) Harakatlar — ko'pi bilan 3 ta (P0/P1): «P0 · nom — nima qilish», «Nega:», «Kutilgan natija:», «Agar qilinmasa:».
 4) Sotuv bo'limi — voronka va rad sabablaridan 1–2 tavsiya.
 5) Ertangi test g'oyasi — 1 ta (hook yoki auditoriya).`;
+
+/* ===================== Ads Manager CSV import ===================== */
+// Ads Manager → Hisobotlar → Eksport (CSV yoki Excel'dan nusxa) faylini e'lonlar statistikasiga aylantiradi.
+// Rus, ingliz va o'zbek interfeys sarlavhalarini taniydi. Eng yaxshi natija: «По дням» (Day) bo'yicha taqsimot bilan eksport.
+export function parseNum(v) {
+  let s = String(v ?? "").replace(/[\s $€₽%]/g, "").replace(/USD|UZS/gi, "");
+  if (!s || s === "—" || s === "-") return 0;
+  const c = s.lastIndexOf(","), d = s.lastIndexOf(".");
+  if (c > -1 && d > -1) s = c > d ? s.replace(/\./g, "").replace(",", ".") : s.replace(/,/g, "");
+  else if (c > -1) s = /,\d{1,2}$/.test(s) && (s.match(/,/g) || []).length === 1 ? s.replace(",", ".") : s.replace(/,/g, "");
+  const n = parseFloat(s); return isFinite(n) ? n : 0;
+}
+function parseDate(v) {
+  const s = String(v || "").trim(); let m;
+  if ((m = s.match(/^(\d{4})-(\d{2})-(\d{2})/))) return `${m[1]}-${m[2]}-${m[3]}`;
+  if ((m = s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})/))) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  if ((m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) return `${m[3]}-${m[1].padStart(2, "0")}-${m[2].padStart(2, "0")}`;
+  return null;
+}
+function splitCsv(text) {
+  text = text.replace(/^﻿/, "");
+  const first = text.split(/\r?\n/)[0] || "";
+  const d = first.includes("\t") ? "\t" : (first.split(";").length > first.split(",").length ? ";" : ",");
+  const rows = []; let row = [], cur = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; continue; }
+    if (ch === '"') q = true; else if (ch === d) { row.push(cur); cur = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i + 1] === "\n") i++; row.push(cur); if (row.some(x => x.trim())) rows.push(row); row = []; cur = ""; }
+    else cur += ch;
+  }
+  row.push(cur); if (row.some(x => x.trim())) rows.push(row);
+  return rows;
+}
+const COLS = {
+  name: /^(ad name|название объявления|e'lon nomi|объявление)$/i,
+  ad_id: /^(ad id|id объявления|e'lon id)$/i,
+  adset: /^(ad set name|название группы объявлений|группа объявлений)$/i,
+  campaign: /^(campaign name|название кампании|кампания)$/i,
+  date: /^(day|день|kun|date|дата)$/i,
+  end: /^(reporting ends|конец отчетности|окончание отчетности)$/i,
+  spend: /^(amount spent|потраченная сумма|сумма затрат|xarajat|sarflangan)/i,
+  impressions: /^(impressions|показы|ko'rsatuvlar)$/i,
+  reach: /^(reach|охват|qamrov)$/i,
+  frequency: /^(frequency|частота|chastota)$/i,
+  link_clicks: /^(link clicks|клики по ссылке)$/i,
+  clicks: /^(clicks \(all\)|клики \(все\)|clicks|клики)$/i,
+  leads: /^(leads|лиды|lidlar|on-facebook leads|лиды на facebook)$/i,
+  results: /^(results|результаты|natijalar)$/i,
+  video3s: /(3-second video plays|просмотры видео (длительностью )?(не менее )?3 сек)/i,
+  status: /^(ad delivery|доставка объявления|статус)$/i,
+};
+/** CSV matn → { rows (ad_daily), ads, warnings } */
+export function parseAdsCsv(text) {
+  const t = splitCsv(text); if (t.length < 2) return { rows: [], ads: [], warnings: ["Fayl bo'sh yoki sarlavha qatori yo'q"] };
+  const H = t[0].map(h => h.trim().replace(/^"|"$/g, ""));
+  const ix = Object.fromEntries(Object.entries(COLS).map(([k, re]) => [k, H.findIndex(h => re.test(h))]));
+  const warnings = [];
+  if (ix.name < 0 && ix.ad_id < 0) return { rows: [], ads: [], warnings: ["«Название объявления / Ad name» ustuni topilmadi — eksportni «Объявления» darajasida qiling"] };
+  if (ix.spend < 0) return { rows: [], ads: [], warnings: ["«Потраченная сумма / Amount spent» ustuni topilmadi"] };
+  if (ix.date < 0) warnings.push("Kunlar bo'yicha taqsimot yo'q — barcha raqamlar hisobot oxirgi kuniga yoziladi. Aniqroq tahlil uchun «Разбивка → По времени → День» bilan eksport qiling.");
+  if (ix.leads < 0 && ix.results >= 0) warnings.push("«Лиды» ustuni yo'q — «Результаты» ustuni lid sifatida olindi.");
+  const today = new Date(Date.now() + 5 * 3600e3).toISOString().slice(0, 10);
+  const g = (r, k) => ix[k] >= 0 ? r[ix[k]] : "";
+  const hash = s => { let h = 0; for (const c of s) h = (h * 31 + c.charCodeAt(0)) | 0; return "csv" + Math.abs(h); };
+  const agg = new Map(), ads = new Map();
+  for (const r of t.slice(1)) {
+    const name = String(g(r, "name") || "").trim();
+    if (!name || /^(итого|всего|total|results from)/i.test(name)) continue;
+    const date = parseDate(g(r, "date")) || parseDate(g(r, "end")) || today;
+    const ad_id = String(g(r, "ad_id") || "").trim() || hash(name + "|" + g(r, "adset"));
+    const key = date + "|" + ad_id;
+    const row = agg.get(key) || { date, ad_id, ad_name: name, adset_id: hash("as" + g(r, "adset")), adset_name: String(g(r, "adset") || "").trim(), campaign_id: hash("c" + g(r, "campaign")), campaign_name: String(g(r, "campaign") || "").trim(),
+      spend: 0, impressions: 0, reach: 0, clicks: 0, link_clicks: 0, leads: 0, video3s: 0, thruplay: 0, frequency: 0 };
+    row.spend += parseNum(g(r, "spend")); row.impressions += parseNum(g(r, "impressions")); row.reach += parseNum(g(r, "reach"));
+    row.clicks += parseNum(g(r, "clicks")); row.link_clicks += parseNum(g(r, "link_clicks")); row.video3s += parseNum(g(r, "video3s"));
+    row.leads += Math.round(parseNum(ix.leads >= 0 ? g(r, "leads") : g(r, "results")));
+    row.frequency = parseNum(g(r, "frequency")) || (row.reach ? row.impressions / row.reach : 0);
+    agg.set(key, row);
+    const st = String(g(r, "status") || "").toLowerCase();
+    ads.set(ad_id, { ad_id, name, adset_id: row.adset_id, adset_name: row.adset_name, campaign_id: row.campaign_id, campaign_name: row.campaign_name,
+      status: /inactive|not delivering|неактив|приостан|paused|off|выключ|завершен|completed/.test(st) ? "PAUSED" : "ACTIVE", thumb: "", body: "" });
+  }
+  const rows = [...agg.values()].map(r => ({ ...r, spend: +r.spend.toFixed(2) }));
+  if (!rows.length) warnings.push("Hech qanday e'lon qatori o'qilmadi");
+  return { rows, ads: [...ads.values()], warnings, days: [...new Set(rows.map(r => r.date))].sort() };
+}
