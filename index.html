@@ -111,6 +111,21 @@ textarea::placeholder,input::placeholder{color:#A3B1BB}
 .send svg{display:inline-block;vertical-align:middle;width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-left:10px}
 .send:hover svg{animation:fly .6s ease}
 .spin{display:inline-block;vertical-align:middle;width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;margin-left:10px;animation:sp .8s linear infinite}
+.anon{display:-webkit-flex;display:flex;-webkit-align-items:flex-start;align-items:flex-start;margin-top:18px;padding:13px 14px;border-radius:12px;background:#E8F9FD;border:1px solid #BFEAF6;font-size:13.5px;line-height:1.5;color:#0F2A3A}
+.anon svg{-webkit-flex-shrink:0;flex-shrink:0;width:20px;height:20px;stroke:#0B8DBF;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin:1px 10px 0 0}
+.anon b{color:#0B8DBF}
+.dd{position:relative}
+.ddb{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:space-between;justify-content:space-between;width:100%;padding:14px;border:1px solid #D3DCE2;border-radius:10px;background:#fff;font-size:16px;font-weight:600;color:#A3B1BB;cursor:pointer;text-align:left;-webkit-transition:border-color .2s,box-shadow .2s;transition:border-color .2s,box-shadow .2s}
+.ddb.val{color:#0F2A3A}
+.ddb.open,.ddb:focus{border-color:#12A3DC;box-shadow:0 0 0 3px rgba(56,214,242,.22);outline:none}
+.ddb svg{width:20px;height:20px;stroke:#5A7080;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;-webkit-transition:-webkit-transform .2s;transition:transform .2s}
+.ddb.open svg{-webkit-transform:rotate(180deg);transform:rotate(180deg)}
+.ddl{margin-top:8px;border:1px solid #DDEBF1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 14px 28px -18px rgba(18,120,170,.5);animation:up .25s ease both}
+.ddl button{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;width:100%;padding:15px 14px;border:none;background:#fff;font-size:16px;font-weight:600;cursor:pointer;text-align:left}
+.ddl button+button{border-top:1px solid #EEF4F7}
+.ddl button:active,.ddl button.on{background:#E8F9FD;color:#0B8DBF}
+.ddl i{display:-webkit-inline-flex;display:inline-flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:#E8F9FD;color:#0B8DBF;font-style:normal;font-size:13px;font-weight:800;margin-right:12px}
+.ddl button.on i{background:#12A3DC;color:#fff}
 .err{color:#C0392B;font-size:13px;font-weight:600;text-align:center;margin-top:12px;min-height:18px;line-height:1.5}
 .shake{animation:shake .45s ease}
 
@@ -212,24 +227,26 @@ footer{text-align:center;font-size:12px;color:#8C9CA8;margin-top:22px;font-weigh
       </div>
       <h2 class="st s2" id="ftitle">Taklifingizni yozing</h2>
       <p class="sub st s2" id="fsub">G'oyangizni batafsil yozing — biz albatta ko'rib chiqamiz.</p>
+      <div class="anon st s2"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Shaxsingiz oshkor qilinmaydi.</b> Ism va telefon so'ralmaydi, murojaat anonim yuboriladi.</span></div>
       <div class="f st s3">
-        <div class="lb">Siz kimsiz?</div>
-        <div class="seg" id="kim">
-          <button type="button">O'quvchi</button><button type="button">Ota-ona</button><button type="button">Boshqa</button>
+        <div class="lb">Filialni tanlang</div>
+        <div class="dd" id="filial">
+          <button type="button" class="ddb" id="filialBtn" aria-expanded="false"><span id="filialTxt">Filialni tanlang</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="ddl hide" id="filialList">
+            <button type="button" data-v="Tinchlik"><i>1</i>Tinchlik</button>
+            <button type="button" data-v="Nurafshon"><i>2</i>Nurafshon</button>
+            <button type="button" data-v="Sergeli"><i>3</i>Sergeli</button>
+          </div>
         </div>
       </div>
       <div class="f st s4">
+        <div class="lb">Guruhingiz <small>ixtiyoriy</small></div>
+        <input id="guruh" maxlength="100" placeholder="Masalan: Kimyo, 2-guruh" autocomplete="off">
+      </div>
+      <div class="f st s5">
         <div class="lb" id="mlabel">Taklifingiz</div>
         <textarea id="matn" maxlength="3000"></textarea>
         <div class="count"><span id="cnt">0</span> / 3000</div>
-      </div>
-      <div class="f st s5">
-        <div class="lb">Filial, fan yoki ustoz <small>ixtiyoriy</small></div>
-        <input id="haqida" maxlength="200" placeholder="Masalan: Kimyo, 2-guruh" autocomplete="off">
-      </div>
-      <div class="f st s6">
-        <div class="lb">Ism va telefon <small>javob olishni istasangiz</small></div>
-        <input id="aloqa" maxlength="150" placeholder="Masalan: Aziz, 90 123 45 67" autocomplete="off">
       </div>
       <div class="st s7">
         <button type="button" class="send" id="send"><span class="in" id="sendTxt">Yuborish</span><svg id="sendIc" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg><span class="spin hide" id="spin"></span></button>
@@ -252,7 +269,7 @@ footer{text-align:center;font-size:12px;color:#8C9CA8;margin-top:22px;font-weigh
 
 <script>
 (function(){
-  var turi = 'Taklif', kim = '', band = false, DRAFT = 'colba_qoralama';
+  var turi = 'Taklif', filial = '', band = false, DRAFT = 'colba_qoralama';
   function $(i){ return document.getElementById(i); }
   function each(list, fn){ for (var i = 0; i < list.length; i++) fn(list[i], i); }
   function gc(el){ return el.getAttribute('class') || ''; }
@@ -351,23 +368,22 @@ footer{text-align:center;font-size:12px;color:#8C9CA8;margin-top:22px;font-weigh
     var sh = turi === 'Shikoyat';
     $('dtext').innerHTML = sh ? "Shikoyatingiz qabul qilindi. Muammoni albatta ko'rib chiqamiz."
                               : "Taklifingiz qabul qilindi. Fikringiz uchun katta rahmat!";
-    $('matn').value = ''; $('haqida').value = ''; $('aloqa').value = ''; kim = '';
-    $('cnt').innerHTML = '0'; store(DRAFT, null);
-    each($('kim').getElementsByTagName('button'), function(b){ delCls(b, 'on'); });
+    $('matn').value = ''; $('guruh').value = '';
+    $('cnt').innerHTML = '0'; store(DRAFT, null); filialSet('');
     yuklanmoqda(false); ko('done'); konfetti();
   }
 
   function yubor(){
     if (band) return;
     var m = $('matn').value.replace(/^\s+|\s+$/g, '');
+    if (!filial){ xato('Iltimos, filialni tanlang.'); filialOch(true); return; }
     if (m.length < 3){ xato('Iltimos, xabaringizni yozing.'); try { $('matn').focus(); } catch(e){} return; }
     if (BOT_TOKEN.indexOf('BU_YERGA') === 0 || CHAT_ID.indexOf('BU_YERGA') === 0){ xato("Sayt hali sozlanmagan. Iltimos, keyinroq urinib ko'ring."); return; }
     if (navigator.onLine === false){ xato("Internet yo'q. Ulanib, qayta bosing — yozganingiz saqlanib qoladi."); return; }
-    var sh = turi === 'Shikoyat', h = $('haqida').value.replace(/^\s+|\s+$/g, ''), a = $('aloqa').value.replace(/^\s+|\s+$/g, '');
+    var sh = turi === 'Shikoyat', g = $('guruh').value.replace(/^\s+|\s+$/g, '');
     var text = (sh ? '🔴 <b>YANGI SHIKOYAT</b>' : '🔵 <b>YANGI TAKLIF</b>') + '\n\n' + esc(m) + '\n\n' +
-      '👤 <b>Kim:</b> ' + esc(kim || "ko'rsatilmagan") + '\n' +
-      (h ? '📍 <b>Haqida:</b> ' + esc(h) + '\n' : '') +
-      '📞 <b>Aloqa:</b> ' + (a ? esc(a) : 'anonim') + '\n' +
+      '📍 <b>Filial:</b> ' + esc(filial) + '\n' +
+      '👥 <b>Guruh:</b> ' + esc(g || "ko'rsatilmagan") + '\n' +
       '🕒 ' + vaqt();
     $('err').innerHTML = '';
     yuklanmoqda(true);
@@ -378,12 +394,17 @@ footer{text-align:center;font-size:12px;color:#8C9CA8;margin-top:22px;font-weigh
   each(document.querySelectorAll('.choice'), function(b){
     on(b, 'click', function(e){ ripple(e, b); var t = b.getAttribute('data-t'); setTimeout(function(){ ochish(t); }, 160); });
   });
-  each($('kim').getElementsByTagName('button'), function(b){
-    on(b, 'click', function(){
-      var was = hasCls(b, 'on');
-      each($('kim').getElementsByTagName('button'), function(x){ delCls(x, 'on'); });
-      if (!was){ addCls(b, 'on'); kim = b.textContent || b.innerText; } else kim = '';
-    });
+  function filialOch(x){
+    setCls($('filialList'), 'hide', !x); setCls($('filialBtn'), 'open', x);
+    $('filialBtn').setAttribute('aria-expanded', x ? 'true' : 'false');
+  }
+  function filialSet(v){
+    filial = v; $('filialTxt').innerHTML = v || 'Filialni tanlang'; setCls($('filialBtn'), 'val', !!v);
+    each($('filialList').getElementsByTagName('button'), function(b){ setCls(b, 'on', b.getAttribute('data-v') === v); });
+  }
+  on($('filialBtn'), 'click', function(){ filialOch(hasCls($('filialList'), 'hide')); });
+  each($('filialList').getElementsByTagName('button'), function(b){
+    on(b, 'click', function(){ filialSet(b.getAttribute('data-v')); filialOch(false); $('err').innerHTML = ''; });
   });
   on($('backBtn'), 'click', function(){ ko('home'); });
   on($('homeBtn'), 'click', function(){ ko('home'); });
