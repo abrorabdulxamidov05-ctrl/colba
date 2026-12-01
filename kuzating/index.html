@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Colba markazi: veb-sayt, Instagram va Telegram</title>
+<meta name="description" content="Ro‘yxatdan o‘tish uchun Colba markazi veb-sayti bilan tanishib chiqing. Instagram va Telegram sahifalarimiz.">
+<meta name="theme-color" content="#0B78B0">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Colba markazi: bizni kuzatib boring">
+<meta property="og:description" content="Ro‘yxatdan o‘tish uchun veb-saytimiz bilan tanishib chiqing. Instagram va Telegram sahifalarimiz.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312A3DC'/%3E%3Ccircle cx='32' cy='38' r='14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M28 12h8v14' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Colba: brend ranglari */
+:root{--lab:#38D6F2;--colba:#12A3DC;--deep:#0B78B0;--abyss:#07507E;--glow:#7CF4FF}
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:#0B78B0}
+body{position:relative;min-height:100vh;min-height:100svh;overflow-x:hidden;
+  font-family:Montserrat,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;background:transparent}
+.bg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background-color:#0B78B0;
+  background-image:
+    radial-gradient(70% 34% at 50% 17%, rgba(124,244,255,.34), rgba(124,244,255,0) 72%),
+    radial-gradient(55% 32% at -8% 58%, rgba(56,214,242,.42), rgba(56,214,242,0) 70%),
+    radial-gradient(60% 36% at 108% 86%, rgba(56,214,242,.30), rgba(56,214,242,0) 70%),
+    linear-gradient(174deg,#0E92CE 0%,#0B78B0 46%,#07507E 100%)}
+
+/* Fon: kimyoviy halqalar */
+.hex{position:absolute;fill:none;stroke:rgba(255,255,255,.09);stroke-width:2;stroke-linejoin:round}
+.hex.h1{top:-18px;right:-46px;width:230px}
+.hex.h2{bottom:8%;left:-58px;width:190px;-webkit-transform:rotate(18deg);transform:rotate(18deg)}
+
+.page{position:relative;max-width:420px;margin:0 auto;min-height:100vh;min-height:100svh;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;-webkit-justify-content:center;justify-content:center;padding:30px 20px 34px;padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:calc(34px + env(safe-area-inset-bottom));text-align:center}
+
+/* ---------- Shisha kolba (asosiy element) ---------- */
+.flask{position:relative;width:196px;height:220px;margin:0 auto 30px}
+.flask::after{content:"";position:absolute;left:18%;right:18%;bottom:-16px;height:18px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(2,30,52,.38),rgba(2,30,52,0))}
+.flask svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.shield{z-index:1}
+.mark{z-index:3;-webkit-filter:drop-shadow(0 6px 12px rgba(3,45,75,.35));filter:drop-shadow(0 6px 12px rgba(3,45,75,.35))}
+.bulb{position:absolute;z-index:2;left:18.57%;top:21.4%;width:62.86%;height:56.05%;border-radius:50%;overflow:hidden;
+  -webkit-mask-image:-webkit-radial-gradient(white,black);
+  background:rgba(255,255,255,.13);
+  -webkit-backdrop-filter:blur(10px) saturate(170%);backdrop-filter:blur(10px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset -12px -16px 26px rgba(3,45,75,.30),inset 12px 10px 22px rgba(255,255,255,.18)}
+.bulb::before{content:"";position:absolute;z-index:4;left:15%;top:11%;width:36%;height:36%;border-radius:50%;
+  border-top:3px solid rgba(255,255,255,.8);border-left:2px solid rgba(255,255,255,.3);-webkit-transform:rotate(-14deg);transform:rotate(-14deg)}
+.bulb::after{content:"";position:absolute;z-index:4;left:63%;top:20%;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.7)}
+.liquid{position:absolute;left:0;right:0;bottom:0;height:45%;
+  background:linear-gradient(180deg,rgba(124,244,255,.95) 0%,rgba(56,214,242,.92) 35%,rgba(18,163,220,.96) 100%);
+  -webkit-animation:fill 1.5s .25s cubic-bezier(.2,.8,.2,1) both;animation:fill 1.5s .25s cubic-bezier(.2,.8,.2,1) both}
+.liquid svg{position:absolute;left:0;bottom:99%;width:200%;height:11px}
+.liquid .w1{fill:rgba(124,244,255,.95);-webkit-animation:slosh 4.5s linear infinite;animation:slosh 4.5s linear infinite}
+.liquid .w2{fill:rgba(124,244,255,.45);bottom:100%;height:14px;-webkit-animation:slosh 7s linear infinite reverse;animation:slosh 7s linear infinite reverse}
+.liquid i{position:absolute;bottom:-8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);opacity:0;
+  -webkit-animation:bubble 3.4s ease-in infinite;animation:bubble 3.4s ease-in infinite}
+.liquid i:nth-of-type(1){left:28%;width:7px;height:7px;-webkit-animation-delay:1.6s;animation-delay:1.6s}
+.liquid i:nth-of-type(2){left:55%;width:5px;height:5px;-webkit-animation-delay:2.5s;animation-delay:2.5s;-webkit-animation-duration:2.8s;animation-duration:2.8s}
+.liquid i:nth-of-type(3){left:70%;width:8px;height:8px;-webkit-animation-delay:3.3s;animation-delay:3.3s;-webkit-animation-duration:4s;animation-duration:4s}
+.lw{-webkit-animation:wave 4s linear infinite;animation:wave 4s linear infinite}
+
+/* ---------- Matn ---------- */
+.reveal{-webkit-animation:appear .7s .95s ease both;animation:appear .7s .95s ease both}
+h1{font-family:Unbounded,Montserrat,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:700;
+  font-size:26px;line-height:1.2;letter-spacing:-.01em;max-width:15em;margin:0 auto;text-wrap:balance;
+  text-shadow:0 2px 18px rgba(3,45,75,.28)}
+
+/* ---------- Veb-sayt tugmasi (asosiy harakat) ---------- */
+.web h1{margin-bottom:20px}
+.tile.site{padding:16px 15px;border-radius:22px;color:#06476F;
+  background:rgba(255,255,255,.9);
+  background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(226,248,253,.8));
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 22px 40px -22px rgba(2,30,52,.85),0 0 0 6px rgba(124,244,255,.14),inset 0 1px 0 #fff}
+.tile.site:hover{background:linear-gradient(135deg,#fff,rgba(232,250,254,.9))}
+.tile.site:focus-visible{outline-color:#7CF4FF}
+.site .ico{width:52px;height:52px;border-radius:16px;background:#12A3DC;background:linear-gradient(150deg,#38D6F2,#12A3DC 55%,#0B78B0)}
+.site .txt strong{font-size:18px;color:#06476F}
+.site .txt span{color:#0B78B0;font-weight:600}
+.site .go{background:rgba(18,163,220,.12);border-color:rgba(18,163,220,.32)}
+.site .go svg{stroke:#0B78B0}
+.web+.panel{margin-top:30px}
+
+/* ---------- Shisha panel ---------- */
+.panel{padding:20px 14px 14px;border-radius:26px;text-align:left;
+  background:rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 24px 44px -26px rgba(2,30,52,.75),inset 0 1px 0 rgba(255,255,255,.38)}
+.panel h2{font-size:17px;font-weight:700;line-height:1.3;margin:0 6px 14px}
+.tile{position:relative;text-align:left;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;
+  padding:13px 13px 13px 13px;border-radius:18px;color:#fff;text-decoration:none;overflow:hidden;
+  background:rgba(255,255,255,.14);
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.34);box-shadow:inset 0 1px 0 rgba(255,255,255,.42);
+  -webkit-transition:-webkit-transform .15s ease,background .2s ease;transition:transform .15s ease,background .2s ease}
+.tile+.tile{margin-top:10px}
+.tile:hover{background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.12))}
+.tile:active{-webkit-transform:scale(.98);transform:scale(.98)}
+.tile:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.tile::after{content:"";position:absolute;z-index:2;top:-30%;bottom:-30%;left:0;width:36%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.45),rgba(255,255,255,0));
+  -webkit-transform:translateX(-170%) skewX(-18deg);transform:translateX(-170%) skewX(-18deg);
+  -webkit-animation:sweep 5.5s 1.7s ease-in-out infinite;animation:sweep 5.5s 1.7s ease-in-out infinite}
+.site::after{background:linear-gradient(100deg,rgba(56,214,242,0),rgba(56,214,242,.38),rgba(56,214,242,0))}
+.ig::after{-webkit-animation-delay:2.3s;animation-delay:2.3s}
+.tg::after{-webkit-animation-delay:2.6s;animation-delay:2.6s}
+.ico{-webkit-flex:none;flex:none;width:48px;height:48px;margin-right:14px;border-radius:14px;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  box-shadow:0 8px 16px -8px rgba(2,30,52,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.ig .ico,.tg .ico{background:rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(255,255,255,.36),rgba(255,255,255,.08));
+  border:1px solid rgba(255,255,255,.5);box-shadow:0 10px 18px -12px rgba(2,30,52,.7),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -6px 12px rgba(124,244,255,.18)}
+.tg .ico{border-radius:50%}
+.ico svg{width:26px;height:26px}
+.txt{-webkit-flex:1;flex:1;min-width:0}
+.txt strong{display:block;font-size:17px;font-weight:700;line-height:1.25}
+.txt span{display:block;margin-top:2px;font-size:13px;font-weight:500;color:rgba(255,255,255,.84);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.go{-webkit-flex:none;flex:none;width:34px;height:34px;margin-left:10px;border-radius:50%;
+  display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.32)}
+.go svg{width:15px;height:15px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Effektlar: suzuvchi shisha sharlar va pufakchalar ---------- */
+.orb{position:absolute;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.6),rgba(255,255,255,.14) 34%,rgba(255,255,255,.04) 60%,rgba(124,244,255,.22) 100%);
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:inset -6px -9px 18px rgba(3,45,75,.2),inset 5px 5px 12px rgba(255,255,255,.22),0 18px 30px -20px rgba(2,30,52,.55);
+  -webkit-animation:float 11s ease-in-out infinite alternate;animation:float 11s ease-in-out infinite alternate}
+.o1{width:110px;height:110px;left:-52px;top:55%;-webkit-animation-duration:12s;animation-duration:12s}
+.o2{width:62px;height:62px;right:7%;top:9%;-webkit-animation-duration:9s;animation-duration:9s;-webkit-animation-delay:-3s;animation-delay:-3s}
+.o3{width:34px;height:34px;left:12%;top:6%;-webkit-animation-duration:10s;animation-duration:10s;-webkit-animation-delay:-6s;animation-delay:-6s}
+.o4{width:92px;height:92px;right:-34px;bottom:16%;-webkit-animation-duration:13s;animation-duration:13s;-webkit-animation-delay:-2s;animation-delay:-2s}
+.o5{width:24px;height:24px;left:22%;bottom:7%;-webkit-animation-duration:8s;animation-duration:8s;-webkit-animation-delay:-4s;animation-delay:-4s}
+.rise i{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);opacity:0;
+  -webkit-animation:rise 14s linear infinite;animation:rise 14s linear infinite}
+.rise i:nth-child(1){left:8%;width:10px;height:10px}
+.rise i:nth-child(2){left:27%;width:6px;height:6px;-webkit-animation-duration:11s;animation-duration:11s;-webkit-animation-delay:-4s;animation-delay:-4s}
+.rise i:nth-child(3){left:49%;width:12px;height:12px;-webkit-animation-duration:16s;animation-duration:16s;-webkit-animation-delay:-9s;animation-delay:-9s}
+.rise i:nth-child(4){left:68%;width:7px;height:7px;-webkit-animation-duration:12s;animation-duration:12s;-webkit-animation-delay:-2s;animation-delay:-2s}
+.rise i:nth-child(5){left:86%;width:9px;height:9px;-webkit-animation-duration:15s;animation-duration:15s;-webkit-animation-delay:-7s;animation-delay:-7s}
+.rise i:nth-child(6){left:38%;width:5px;height:5px;-webkit-animation-duration:10s;animation-duration:10s;-webkit-animation-delay:-12s;animation-delay:-12s}
+
+/* Kolba shishasidagi yaltirash */
+.shine{position:absolute;z-index:5;top:-20%;bottom:-20%;left:0;width:34%;pointer-events:none;
+  background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));
+  -webkit-transform:translateX(-170%) skewX(-20deg);transform:translateX(-170%) skewX(-20deg);
+  -webkit-animation:sweep 6s 2.2s ease-in-out infinite;animation:sweep 6s 2.2s ease-in-out infinite}
+
+/* Sarlavhada yorug'lik o'tishi */
+@supports ((-webkit-background-clip:text) or (background-clip:text)){
+  h1{color:transparent;text-shadow:none;
+    background-image:linear-gradient(100deg,#fff 0%,#fff 42%,#B9F5FF 50%,#fff 58%,#fff 100%);
+    background-size:260% 100%;background-position:100% 0;
+    -webkit-background-clip:text;background-clip:text;
+    -webkit-filter:drop-shadow(0 2px 14px rgba(3,45,75,.3));filter:drop-shadow(0 2px 14px rgba(3,45,75,.3));
+    -webkit-animation:textsheen 7s 2.6s ease-in-out infinite;animation:textsheen 7s 2.6s ease-in-out infinite}
+}
+
+/* Veb-sayt tugmasi atrofida to'lqin */
+.cta{position:relative}
+.cta::before,.cta::after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;border-radius:22px;pointer-events:none;
+  border:2px solid rgba(124,244,255,.7);opacity:0;-webkit-animation:pulse 2.8s 2s ease-out infinite;animation:pulse 2.8s 2s ease-out infinite}
+.cta::after{-webkit-animation-delay:3.4s;animation-delay:3.4s}
+
+/* Bosilganda to'lqin */
+.rip{position:absolute;z-index:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;
+  background:rgba(255,255,255,.45);-webkit-animation:rip .6s ease-out forwards;animation:rip .6s ease-out forwards}
+.site .rip{background:rgba(56,214,242,.35)}
+.tile>.ico,.tile>.txt,.tile>.go{position:relative;z-index:1}
+
+/* Shisha effekti ishlamaydigan eski brauzerlar uchun */
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  .panel{background:rgba(7,80,126,.55)}
+  .bulb{background:rgba(255,255,255,.2)}
+}
+
+@-webkit-keyframes fill{from{-webkit-transform:translateY(110%)}to{-webkit-transform:none}}
+@keyframes fill{from{-webkit-transform:translateY(110%);transform:translateY(110%)}to{-webkit-transform:none;transform:none}}
+@-webkit-keyframes slosh{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-50%)}}
+@keyframes slosh{from{-webkit-transform:translateX(0);transform:translateX(0)}to{-webkit-transform:translateX(-50%);transform:translateX(-50%)}}
+@-webkit-keyframes bubble{0%{opacity:0;-webkit-transform:translateY(0)}20%{opacity:.9}100%{opacity:0;-webkit-transform:translateY(-52px)}}
+@keyframes bubble{0%{opacity:0;-webkit-transform:translateY(0);transform:translateY(0)}20%{opacity:.9}100%{opacity:0;-webkit-transform:translateY(-52px);transform:translateY(-52px)}}
+@-webkit-keyframes wave{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(-120px)}}
+@keyframes wave{from{-webkit-transform:translateX(0);transform:translateX(0)}to{-webkit-transform:translateX(-120px);transform:translateX(-120px)}}
+@-webkit-keyframes appear{from{opacity:0;-webkit-transform:translateY(10px)}to{opacity:1;-webkit-transform:none}}
+@keyframes appear{from{opacity:0;-webkit-transform:translateY(10px);transform:translateY(10px)}to{opacity:1;-webkit-transform:none;transform:none}}
+
+@-webkit-keyframes float{from{-webkit-transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(12px,-28px,0)}}
+@keyframes float{from{-webkit-transform:translate3d(0,0,0);transform:translate3d(0,0,0)}to{-webkit-transform:translate3d(12px,-28px,0);transform:translate3d(12px,-28px,0)}}
+@-webkit-keyframes rise{0%{opacity:0;-webkit-transform:translateY(0)}10%{opacity:.8}85%{opacity:.5}100%{opacity:0;-webkit-transform:translateY(-105vh)}}
+@keyframes rise{0%{opacity:0;-webkit-transform:translateY(0);transform:translateY(0)}10%{opacity:.8}85%{opacity:.5}100%{opacity:0;-webkit-transform:translateY(-105vh);transform:translateY(-105vh)}}
+@-webkit-keyframes sweep{0%{-webkit-transform:translateX(-170%) skewX(-18deg)}24%,100%{-webkit-transform:translateX(360%) skewX(-18deg)}}
+@keyframes sweep{0%{-webkit-transform:translateX(-170%) skewX(-18deg);transform:translateX(-170%) skewX(-18deg)}24%,100%{-webkit-transform:translateX(360%) skewX(-18deg);transform:translateX(360%) skewX(-18deg)}}
+@-webkit-keyframes textsheen{0%{background-position:100% 0}30%,100%{background-position:0 0}}
+@keyframes textsheen{0%{background-position:100% 0}30%,100%{background-position:0 0}}
+@-webkit-keyframes pulse{0%{opacity:.85;-webkit-transform:scale(1)}100%{opacity:0;-webkit-transform:scale(1.08,1.22)}}
+@keyframes pulse{0%{opacity:.85;-webkit-transform:scale(1);transform:scale(1)}100%{opacity:0;-webkit-transform:scale(1.08,1.22);transform:scale(1.08,1.22)}}
+@-webkit-keyframes rip{from{opacity:1;-webkit-transform:scale(0)}to{opacity:0;-webkit-transform:scale(22)}}
+@keyframes rip{from{opacity:1;-webkit-transform:scale(0);transform:scale(0)}to{opacity:0;-webkit-transform:scale(22);transform:scale(22)}}
+
+@media (max-width:350px){h1{font-size:21px}.flask{width:170px;height:191px;margin-bottom:24px}.txt strong{font-size:16px}.txt span{font-size:12.5px}.ico{width:42px;height:42px;margin-right:12px}.go{display:none}.site .ico{width:46px;height:46px}.site .txt strong{font-size:17px}}
+@media (min-width:600px){.page{padding-top:56px}h1{font-size:30px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{-webkit-animation-duration:.01ms!important;animation-duration:.01ms!important;-webkit-animation-iteration-count:1!important;animation-iteration-count:1!important;-webkit-animation-delay:0s!important;animation-delay:0s!important;transition-duration:.01ms!important}
+  .liquid i,.tile::after,.rise,.shine,.cta::before,.cta::after{display:none}
+  .orb{-webkit-animation:none;animation:none}
+}
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span><span class="orb o5"></span>
+<div class="rise"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<svg class="hex h1" viewBox="0 0 190 120" aria-hidden="true">
+  <path d="M94.6 80 60 100 25.4 80V40L60 20l34.6 20zM94.6 80l34.7 20 34.6-20V40L129.3 20 94.6 40M60 20V0M163.9 80l17.3 10"/>
+  <path d="M60 31 85 45.5v29L60 89"/>
+</svg>
+<svg class="hex h2" viewBox="0 0 120 120" aria-hidden="true">
+  <path d="M94.6 80 60 100 25.4 80V40L60 20l34.6 20zM25.4 80 8 90M94.6 40 112 30"/>
+  <circle cx="60" cy="60" r="22"/>
+</svg>
+</div>
+
+<main class="page">
+
+  <div class="flask" role="img" aria-label="Colba markazi logotipi: suyuqlik bilan to‘lgan shisha kolba">
+    <svg class="shield" viewBox="190 170 700 785" aria-hidden="true">
+      <defs>
+        <linearGradient id="gf" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".24"/>
+          <stop offset=".55" stop-color="#fff" stop-opacity=".08"/>
+          <stop offset="1" stop-color="#fff" stop-opacity=".16"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#gf)" d="M228,286 H852 V560 C852,790 660,890 540,916 C420,890 228,790 228,560 Z"/>
+    </svg>
+
+    <div class="bulb" aria-hidden="true">
+      <span class="shine"></span>
+      <div class="liquid">
+        <svg class="w2" viewBox="0 0 240 12" preserveAspectRatio="none"><path d="M0 6Q15 0 30 6T60 6T90 6T120 6T150 6T180 6T210 6T240 6V12H0Z"/></svg>
+        <svg class="w1" viewBox="0 0 240 12" preserveAspectRatio="none"><path d="M0 6Q15 0 30 6T60 6T90 6T120 6T150 6T180 6T210 6T240 6V12H0Z"/></svg>
+        <i></i><i></i><i></i>
+      </div>
+    </div>
+
+    <svg class="mark" viewBox="190 170 700 785" aria-hidden="true">
+      <defs><clipPath id="lc"><circle cx="540" cy="558" r="228"/></clipPath></defs>
+      <g fill="none" stroke="#fff" stroke-width="37" stroke-miterlimit="10">
+        <path d="M343,286 H228 V560 C228,790 420,890 540,916 C660,890 852,790 852,560 V286 H737"/>
+        <path d="M366,207 H497.5 V334 A228,228 0 1 0 582.5,334 V207 H714"/>
+        <path d="M540,396 V505 M433,440 L512,519 M647,440 L568,519"/>
+        <path d="M390,546 H491 L509,528 Q540,504 571,528 L589,546 H690"/>
+        <g clip-path="url(#lc)"><g class="lw" stroke-width="30.5">
+          <path d="M270,620.5 q30,-14.4 60,0 t60,0 60,0 60,0 60,0 60,0 60,0 60,0 60,0 60,0 60,0"/>
+          <path d="M270,691.5 q30,-14.4 60,0 t60,0 60,0 60,0 60,0 60,0 60,0 60,0 60,0 60,0 60,0"/>
+        </g></g>
+      </g>
+      <path fill="#fff" d="M343,267.5 H419 Q395,302 343,304.5 Z M737,267.5 H661 Q685,302 737,304.5 Z"/>
+    </svg>
+  </div>
+
+  <div class="reveal">
+    <section class="web" aria-labelledby="reg">
+      <h1 id="reg">Ro‘yxatdan o‘tish uchun tanishib chiqing</h1>
+      <div class="cta">
+      <a class="tile site" href="https://colbamarkazi.uz/" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3Z"/></svg>
+        </span>
+        <span class="txt"><strong>Veb-saytga o‘tish</strong><span>colbamarkazi.uz</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
+      </a>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="follow">
+      <h2 id="follow">Bizni kuzatib boring</h2>
+
+      <a class="tile ig" href="https://www.instagram.com/colba_markazi/" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5.2"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="#fff" stroke="none"/></svg>
+        </span>
+        <span class="txt"><strong>Instagram</strong><span>@colba_markazi</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
+      </a>
+
+      <a class="tile tg" href="https://t.me/Colba_Oquv_Markazi" rel="noopener">
+        <span class="ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path fill="#fff" d="M20.6 4.3 3.4 11c-1.1.4-1.1 1.1-.2 1.4l4.4 1.4 1.7 5.2c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.1-2.1 4.5 3.3c.8.5 1.4.2 1.6-.8l2.9-13.6c.3-1.3-.5-1.8-1.5-1.4Z"/><path fill="none" stroke="#0B78B0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="m8 13.8 8.6-5.5-6.7 6.4-.3 3.3"/></svg>
+        </span>
+        <span class="txt"><strong>Telegram</strong><span>@Colba_Oquv_Markazi</span></span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></span>
+      </a>
+    </section>
+  </div>
+
+</main>
+<script>
+(function(){
+  var tiles=document.querySelectorAll('.tile');
+  for(var k=0;k<tiles.length;k++){(function(t){
+    function go(e){
+      var r=t.getBoundingClientRect(), p=e.touches?e.touches[0]:e;
+      var s=document.createElement('span'); s.className='rip';
+      s.style.left=(p.clientX-r.left)+'px'; s.style.top=(p.clientY-r.top)+'px';
+      t.appendChild(s); setTimeout(function(){ if(s.parentNode) s.parentNode.removeChild(s); },650);
+    }
+    if(window.PointerEvent) t.addEventListener('pointerdown',go); else t.addEventListener('touchstart',go,{passive:true});
+  })(tiles[k]);}
+})();
+</script>
+</body>
+</html>
